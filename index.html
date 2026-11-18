@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information et opinions dans notre démocratie aujourd’hui</title>
+<style>
+:root{
+  --navy:#0a1440; --navy2:#101e5c; --blue:#1f6bff; --cyan:#3fd0ff; --violet:#8b5cf6;
+  --white:#ffffff; --ok:#16a34a; --ko:#dc2626; --muted:#c3cbff;
+  --c1:#1f6bff; --c2:#8b5cf6; --c3:#0ea5e9; --c4:#6d28d9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--navy),var(--navy2) 60%,#2a1a6b);color:var(--white);min-height:100vh;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.screen{display:none}
+.screen.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.7rem,4.6vw,3rem);line-height:1.1;margin:28px 0 12px;text-align:center;letter-spacing:.5px}
+h1 .grad,h2 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.5rem;margin:8px 0 14px}
+.subtitle{text-align:center;color:var(--muted);font-size:1.1rem;margin:0 0 26px}
+.intro{max-width:720px;margin:0 auto 28px;text-align:center;line-height:1.6;color:#e4e8ff}
+.box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px;margin:16px 0}
+.center{text-align:center}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin:14px 0}
+
+/* Boutons pixel (coins crantés) */
+.px-btn{
+  display:inline-block;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));
+  font:700 1rem/1 "Courier New",ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase;
+  padding:16px 26px;transition:transform .15s,filter .15s;
+  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));
+}
+.px-btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.15)}
+.px-btn:active:not(:disabled){transform:scale(.97)}
+.px-btn:disabled{opacity:.4;cursor:not-allowed}
+.px-btn.big{font-size:1.3rem;padding:22px 40px}
+.px-btn.ghost{background:rgba(255,255,255,.12)}
+.px-btn.danger{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.px-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+
+/* Catégories */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.cat-btn{width:100%;text-align:left}
+.cat-btn small{display:block;font:400 .85rem system-ui;text-transform:none;letter-spacing:0;opacity:.85;margin-top:6px}
+
+/* Progression */
+.meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:.95rem;margin-bottom:8px}
+.bar{height:14px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s}
+.badge{display:inline-block;background:rgba(63,208,255,.18);border:1px solid rgba(63,208,255,.5);color:var(--cyan);border-radius:99px;padding:4px 12px;font-size:.85rem}
+.qtext{font-size:clamp(1.2rem,2.8vw,1.6rem);line-height:1.4;margin:18px 0 22px;font-weight:600}
+#timer{font:700 1.1rem "Courier New",monospace;color:var(--cyan)}
+#timer.low{color:var(--ko)}
+
+/* Cartes de réponse */
+.answers{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:620px){.answers{grid-template-columns:1fr 1fr}}
+.answer{
+  position:relative;min-height:104px;border:4px solid transparent;border-radius:18px;padding:18px 18px 18px 62px;
+  background:var(--c);color:#fff;font:600 1.05rem/1.35 system-ui,sans-serif;text-align:left;cursor:pointer;
+  transition:transform .15s,outline .15s,filter .15s;
+}
+.answer:nth-child(1){--c:var(--c1)}
+.answer:nth-child(2){--c:var(--c2)}
+.answer:nth-child(3){--c:var(--c3)}
+.answer:nth-child(4){--c:var(--c4)}
+.answer:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}
+.answer.selected{outline:4px solid #fff;outline-offset:2px;transform:scale(1.02)}
+.answer:disabled{cursor:default}
+.answer.good{background:var(--ok)!important;outline:none}
+.answer.bad{background:var(--ko)!important;outline:none}
+.answer .letter{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;background:rgba(0,0,0,.3);font:700 1rem "Courier New",monospace;border-radius:4px}
+
+#feedback{display:none;margin-top:20px;padding:18px;border-radius:16px;background:rgba(0,0,0,.25);border-left:6px solid var(--muted);line-height:1.55}
+#feedback.show{display:block;animation:fade .4s ease}
+#feedback.ok{border-color:var(--ok)}
+#feedback.ko{border-color:var(--ko)}
+#feedback h3{margin:0 0 8px;font-size:1.15rem}
+#feedback .src{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+.flash-ok{animation:flashok .7s ease}
+.flash-ko{animation:flashko .7s ease}
+@keyframes flashok{0%{box-shadow:0 0 0 0 rgba(22,163,74,.9)}100%{box-shadow:0 0 0 60px rgba(22,163,74,0)}}
+@keyframes flashko{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+/* Résultats */
+.score-big{font-size:clamp(2.5rem,8vw,4.5rem);font-weight:800;text-align:center;margin:10px 0}
+.recap{list-style:none;padding:0;margin:0}
+.recap li{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:10px;line-height:1.45}
+.recap li .mark{font-weight:800;margin-right:6px}
+.recap li .ok{color:#4ade80}
+.recap li .ko{color:#f87171}
+.recap small{color:var(--muted)}
+
+/* Admin */
+.field{margin:12px 0}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=password],textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.28);color:#fff;font:inherit}
+textarea{min-height:70px;resize:vertical}
+.choice-row{display:flex;gap:10px;align-items:center;margin:8px 0}
+.choice-row input[type=text]{flex:1}
+.choice-row label{white-space:nowrap;font-size:.9rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.qlist{display:grid;gap:10px}
+.qitem{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.06);padding:12px;border-radius:12px}
+.qitem .qt{flex:1;min-width:200px}
+.qitem .qt small{color:var(--muted);display:block}
+.msg{min-height:1.4em;color:var(--cyan);margin-top:10px;font-size:.95rem}
+.hint{color:var(--muted);font-size:.9rem;line-height:1.5}
+textarea.out{font:.85rem/1.4 "Courier New",monospace;min-height:220px;white-space:pre}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+
+<!-- ACCUEIL -->
+<section id="home" class="screen active" aria-labelledby="title">
+  <h1 id="title"><span class="grad">Information et opinions</span><br>dans notre démocratie aujourd’hui</h1>
+  <p class="subtitle">Teste tes connaissances. Développe ton esprit critique. Fais vivre la démocratie.</p>
+  <p class="intro">Ce quiz est proposé dans le cadre du projet Samuel Paty. Il aborde la démocratie, la liberté d’expression, la laïcité, la citoyenneté, la désinformation et les réseaux sociaux. Chaque réponse est suivie d’une explication pour comprendre les enjeux, pas seulement la bonne réponse.</p>
+  <div class="center">
+    <button class="px-btn big" id="btn-start">Commencer le quiz</button>
+  </div>
+  <div class="center" style="margin-top:18px">
+    <button class="px-btn ghost" id="btn-to-admin" style="font-size:.8rem;padding:10px 14px">Espace administrateur</button>
+  </div>
+</section>
+
+<!-- CHOIX DE CATÉGORIE -->
+<section id="categories" class="screen" aria-labelledby="cat-title">
+  <h2 id="cat-title"><span class="grad">Choisis une catégorie</span></h2>
+  <div class="box">
+    <label style="display:flex;gap:10px;align-items:center;cursor:pointer">
+      <input type="checkbox" id="timer-toggle"> Activer le chronomètre (20 secondes par question)
+    </label>
+  </div>
+  <div class="cats" id="cat-list"></div>
+  <p class="center"><button class="px-btn ghost" data-go="home">Retour</button></p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen" aria-live="polite">
+  <div class="meta">
+    <span id="progress-text">Question 1 / 1</span>
+    <span id="timer" class="hidden"></span>
+  </div>
+  <div class="bar"><div id="progress-bar"></div></div>
+  <div class="box" id="quiz-box" style="margin-top:20px">
+    <span class="badge" id="q-cat"></span>
+    <p class="qtext" id="q-text"></p>
+    <div class="answers" id="answers"></div>
+    <div class="center" style="margin-top:20px">
+      <button class="px-btn big" id="btn-validate" disabled>Valider</button>
+    </div>
+    <div id="feedback" role="status"></div>
+    <div class="center" id="next-wrap" style="margin-top:18px" hidden>
+      <button class="px-btn" id="btn-next">Question suivante</button>
+    </div>
+  </div>
+</section>
+
+<!-- RÉSULTATS -->
+<section id="results" class="screen" aria-labelledby="res-title">
+  <h2 id="res-title" class="center"><span class="grad">Tes résultats</span></h2>
+  <div class="box">
+    <div class="score-big" id="score-big"></div>
+    <p class="center" id="pct" style="font-size:1.2rem;margin:0"></p>
+    <p class="center" id="message" style="font-size:1.1rem;line-height:1.5;margin:18px 0 0"></p>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Récapitulatif</h3>
+    <ul class="recap" id="recap"></ul>
+  </div>
+  <div class="row">
+    <button class="px-btn" id="btn-restart">Recommencer</button>
+    <button class="px-btn ghost" id="btn-other-cat">Choisir une autre catégorie</button>
+    <button class="px-btn ghost" data-go="home">Accueil</button>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="screen" aria-labelledby="admin-title">
+  <h2 id="admin-title"><span class="grad">Espace administrateur</span></h2>
+
+  <div id="admin-login" class="box">
+    <div class="field">
+      <label for="admin-pass">Mot de passe</label>
+      <input type="password" id="admin-pass" autocomplete="current-password">
+    </div>
+    <div class="row"><button class="px-btn" id="btn-login">Se connecter</button>
+      <button class="px-btn ghost" data-go="home">Retour</button></div>
+    <p class="msg" id="login-msg"></p>
+  </div>
+
+  <div id="admin-panel" class="hidden">
+    <div class="box">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="margin:0">Questions (<span id="count">0</span>)</h3>
+        <div class="row" style="margin:0">
+          <button class="px-btn" id="btn-new">Nouvelle question</button>
+          <button class="px-btn ghost" data-go="home">Quitter l’admin</button>
+        </div>
+      </div>
+      <div class="qlist" id="qlist"></div>
+    </div>
+
+    <div class="box" id="form-box">
+      <h3 style="margin-top:0" id="form-title">Nouvelle question</h3>
+      <input type="hidden" id="f-id">
+      <div class="field"><label for="f-cat">Catégorie</label>
+        <input type="text" id="f-cat" placeholder="Ex. Laïcité"></div>
+      <div class="field"><label for="f-q">Question</label>
+        <textarea id="f-q"></textarea></div>
+      <div class="field">
+        <label>Réponses (coche la bonne réponse)</label>
+        <div class="choice-row"><label><input type="radio" name="f-bonne" value="0"> A</label><input type="text" id="f-c0"></div>
+        <div class="choice-row"><label><input type="radio" name="f-bonne" value="1"> B</label><input type="text" id="f-c1"></div>
+        <div class="choice-row"><label><input type="radio" name="f-bonne" value="2"> C</label><input type="text" id="f-c2"></div>
+        <div class="choice-row"><label><input type="radio" name="f-bonne" value="3"> D</label><input type="text" id="f-c3"></div>
+      </div>
+      <div class="field"><label for="f-exp">Explication pédagogique</label>
+        <textarea id="f-exp"></textarea></div>
+      <div class="field"><label for="f-src">Source (facultatif)</label>
+        <input type="text" id="f-src"></div>
+      <div class="row">
+        <button class="px-btn" id="btn-save">Enregistrer</button>
+        <button class="px-btn ghost" id="btn-cancel">Annuler</button>
+      </div>
+      <p class="msg" id="form-msg"></p>
+    </div>
+
+    <div class="box">
+      <h3 style="margin-top:0">Export des questions</h3>
+      <p class="hint">Le téléchargement de fichier est bloqué dans cette fenêtre. Clique sur « Copier », puis colle le contenu dans un fichier <strong>.json</strong> ou <strong>.csv</strong> (séparateur point-virgule, compatible Excel français). Tu peux aussi sélectionner le texte ci-dessous.</p>
+      <div class="tabs">
+        <button class="px-btn" id="btn-show-json">Format JSON</button>
+        <button class="px-btn" id="btn-show-csv">Format CSV</button>
+        <button class="px-btn ghost" id="btn-copy">Copier</button>
+      </div>
+      <textarea class="out" id="export-out" readonly></textarea>
+      <p class="msg" id="export-msg"></p>
+    </div>
+
+    <div class="box">
+      <h3 style="margin-top:0">Import JSON</h3>
+      <p class="hint">Recharge un fichier JSON exporté précédemment. Il remplace la liste actuelle.</p>
+      <input type="file" id="import-file" accept=".json,application/json">
+      <p class="msg" id="import-msg"></p>
+    </div>
+
+    <div class="box">
+      <h3 style="margin-top:0">Réinitialisation</h3>
+      <p class="hint">Remet les questions d’exemple. Les modifications non exportées seront perdues.</p>
+      <button class="px-btn danger" id="btn-reset">Restaurer les exemples</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const STORAGE_KEY = 'quiz-democratie-questions-v1';
+const ADMIN_PASSWORD = 'admin2026'; // Protection simple côté navigateur : à changer avant diffusion.
+const TIME_PER_QUESTION = 20;
+
+const DEFAULT_QUESTIONS = [
+  {
+    id: 'q1', categorie: 'Désinformation et réseaux sociaux',
+    question: 'La popularité fait-elle la vérité ? Une vidéo politique est visionnée 2 millions de fois et partagée par des milliers de personnes. Une autre vidéo, publiée par un média spécialisé, est beaucoup moins consultée. Quelle conclusion peut-on tirer ?',
+    choix: [
+      'La première vidéo est forcément plus fiable.',
+      'La deuxième est forcément plus fiable.',
+      'Le nombre de vues ne permet pas de déterminer la fiabilité d’une information.',
+      'La majorité des internautes ne peut pas se tromper.'
+    ],
+    bonne: 2,
+    explication: 'Le nombre de vues mesure la popularité, pas la véracité. Une information virale peut être fausse, et une information peu partagée peut être juste. Pour juger, il faut vérifier qui parle, sur quelle base, à quelle date, et recouper avec d’autres sources fiables.',
+    source: ''
+  },
+  {
+    id: 'q2', categorie: 'Laïcité',
+    question: 'Quelle loi pose en France le principe de séparation des Églises et de l’État ?',
+    choix: [
+      'La loi du 29 juillet 1881 sur la liberté de la presse.',
+      'La loi du 9 décembre 1905 concernant la séparation des Églises et de l’État.',
+      'La loi Veil de 1975.',
+      'La loi de finances annuelle.'
+    ],
+    bonne: 1,
+    explication: 'La loi de 1905 garantit la liberté de conscience et de culte, et fait de l’État un État qui ne reconnaît ni ne finance aucun culte. La loi de 1881 concerne la presse, et la loi Veil concerne l’IVG. La laïcité protège à la fois la liberté de croire et celle de ne pas croire.',
+    source: 'Loi du 9 décembre 1905, Légifrance'
+  },
+  {
+    id: 'q3', categorie: 'Liberté d’expression',
+    question: 'Quel texte fondateur affirme que la libre communication des pensées et des opinions est un droit précieux ?',
+    choix: [
+      'Le Code de la route.',
+      'La Déclaration des droits de l’homme et du citoyen de 1789 (article 11).',
+      'Le Code civil de 1804.',
+      'Le règlement intérieur d’une mairie.'
+    ],
+    bonne: 1,
+    explication: 'L’article 11 de la Déclaration de 1789 fait de la liberté d’expression un droit précieux. Cette liberté a des limites fixées par la loi, par exemple contre la diffamation, l’injure ou l’incitation à la haine. Où placer la frontière entre liberté et protection d’autrui ? C’est un débat démocratique.',
+    source: 'Déclaration des droits de l’homme et du citoyen, 1789, article 11'
+  },
+  {
+    id: 'q4', categorie: 'Désinformation et réseaux sociaux',
+    question: 'Quel réflexe permet le mieux de limiter la diffusion de fausses informations avant de les partager ?',
+    choix: [
+      'Partager vite pour être le premier informé.',
+      'Vérifier la source et recouper l’information avec des médias fiables.',
+      'Ne croire que les contenus qui ont beaucoup de « j’aime ».',
+      'Ne jamais lire l’article en entier.'
+    ],
+    bonne: 1,
+    explication: 'Vérifier la source et recouper les informations permet de repérer les fausses nouvelles. Partager trop vite, ou se fier au nombre de « j’aime », favorise au contraire leur diffusion. Ce réflexe s’appelle l’esprit critique.',
+    source: ''
+  },
+  {
+    id: 'q5', categorie: 'Démocratie',
+    question: 'Dans une démocratie représentative comme la France, qui vote la loi ?',
+    choix: [
+      'Le président de la République seul.',
+      'Le Parlement, composé de l’Assemblée nationale et du Sénat.',
+      'Les tribunaux.',
+      'Des citoyens tirés au sort.'
+    ],
+    bonne: 1,
+    explication: 'Le Parlement adopte la loi. Le président la promulgue, les tribunaux l’appliquent et le Conseil constitutionnel contrôle sa conformité à la Constitution. Dans une démocratie représentative, les citoyens élisent des représentants qui votent à leur place.',
+    source: 'Constitution du 4 octobre 1958, articles 24 et 61'
+  }
+];
+
+/* ---------- Utilitaires ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function show(id){
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo(0, 0);
+}
+function isValidQuestion(q){
+  return q && typeof q.question === 'string' && q.question.trim() &&
+    Array.isArray(q.choix) && q.choix.length === 4 && q.choix.every(c => typeof c === 'string' && c.trim()) &&
+    Number.isInteger(q.bonne) && q.bonne >= 0 && q.bonne <= 3;
+}
+
+/* ---------- Stockage ---------- */
+let questions = loadQuestions();
+function loadQuestions(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (Array.isArray(data) && data.length && data.every(isValidQuestion)) return data;
+    }
+  } catch (e) { /* stockage indisponible : on utilise les exemples */ }
+  return DEFAULT_QUESTIONS.map(q => ({ ...q, choix: q.choix.slice() }));
+}
+function saveQuestions(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(questions)); } catch (e) {}
+}
+
+/* ---------- Fond animé ---------- */
+const bg = $('#bg'), ctx = bg.getContext('2d');
+let cells = [];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resizeBg(){
+  bg.width = innerWidth; bg.height = innerHeight;
+  const s = 24; cells = [];
+  for (let y = 0; y < bg.height; y += s) for (let x = 0; x < bg.width; x += s)
+    cells.push({ x, y, a: Math.random(), v: (Math.random() - 0.5) * 0.03 });
+}
+function drawBg(){
+  ctx.clearRect(0, 0, bg.width, bg.height);
+  for (const c of cells) {
+    if (!reduceMotion) {
+      c.a += c.v;
+      if (c.a < 0 || c.a > 1) { c.v *= -1; c.a = Math.max(0, Math.min(1, c.a)); }
+    }
+    ctx.fillStyle = `rgba(63,208,255,${c.a * 0.35})`;
+    ctx.fillRect(c.x, c.y, 18, 18);
+  }
+  if (!reduceMotion) setTimeout(() => requestAnimationFrame(drawBg), 120);
+}
+addEventListener('resize', resizeBg);
+resizeBg(); drawBg();
+
+/* ---------- Navigation ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]');
+  if (t) show(t.dataset.go);
+});
+$('#btn-start').onclick = () => { renderCategories(); show('categories'); };
+$('#btn-other-cat').onclick = () => { renderCategories(); show('categories'); };
+$('#btn-restart').onclick = () => startQuiz(state.cat);
+
+/* ---------- Catégories ---------- */
+function renderCategories(){
+  const cats = [...new Set(questions.map(q => q.categorie))];
+  const list = $('#cat-list');
+  list.innerHTML =
+    `<button class="px-btn cat-btn" data-cat="__all__">Toutes les questions<small>${questions.length} question(s)</small></button>` +
+    cats.map(c => {
+      const n = questions.filter(q => q.categorie === c).length;
+      return `<button class="px-btn cat-btn" data-cat="${esc(c)}">${esc(c)}<small>${n} question(s)</small></button>`;
+    }).join('');
+}
+$('#cat-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]');
+  if (b) startQuiz(b.dataset.cat);
+});
+
+/* ---------- Quiz ---------- */
+const state = { cat: '__all__', deck: [], idx: 0, score: 0, log: [], locked: false, timerId: null, timeLeft: 0, selected: -1 };
+
+function startQuiz(cat){
+  const pool = cat === '__all__' ? questions : questions.filter(q => q.categorie === cat);
+  if (!pool.length) { $('#cat-list').insertAdjacentHTML('beforebegin', '<p class="center">Aucune question dans cette catégorie.</p>'); return; }
+  state.cat = cat;
+  state.deck = shuffle(pool).map(q => {
+    const order = shuffle([0, 1, 2, 3]);           // mélange des réponses
+    return { q, choices: order.map(i => q.choix[i]), correct: order.indexOf(q.bonne) };
+  });
+  state.idx = 0; state.score = 0; state.log = [];
+  show('quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const cur = state.deck[state.idx];
+  state.locked = false; state.selected = -1;
+  $('#progress-text').textContent = `Question ${state.idx + 1} / ${state.deck.length}`;
+  $('#progress-bar').style.width = (state.idx / state.deck.length * 100) + '%';
+  $('#q-cat').textContent = cur.q.categorie;
+  $('#q-text').textContent = cur.q.question;
+  $('#answers').innerHTML = cur.choices.map((c, i) =>
+    `<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span>${esc(c)}</button>`).join('');
+  $('#btn-validate').disabled = true;
+  $('#btn-validate').hidden = false;
+  const fb = $('#feedback'); fb.className = ''; fb.innerHTML = ''; fb.style.display = '';
+  $('#next-wrap').hidden = true;
+  $('#quiz-box').className = 'box';
+  startTimer();
+}
+
+$('#answers').addEventListener('click', e => {
+  const b = e.target.closest('.answer');
+  if (!b || state.locked) return;
+  state.selected = Number(b.dataset.i);
+  $$('.answer').forEach(x => x.classList.toggle('selected', x === b));
+  $('#btn-validate').disabled = false;
+});
+$('#btn-validate').onclick = () => { if (state.selected >= 0) validate(state.selected); };
+
+function startTimer(){
+  clearInterval(state.timerId);
+  const el = $('#timer');
+  if (!$('#timer-toggle').checked) { el.classList.add('hidden'); return; }
+  el.classList.remove('hidden', 'low');
+  state.timeLeft = TIME_PER_QUESTION;
+  el.textContent = '⏱ ' + state.timeLeft + ' s';
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    el.textContent = '⏱ ' + Math.max(0, state.timeLeft) + ' s';
+    el.classList.toggle('low', state.timeLeft <= 5);
+    if (state.timeLeft <= 0) validate(-1);
+  }, 1000);
+}
+
+function validate(choice){
+  if (state.locked) return;
+  state.locked = true;
+  clearInterval(state.timerId);
+  const cur = state.deck[state.idx];
+  const ok = choice === cur.correct;
+  if (ok) state.score++;
+  state.log.push({
+    question: cur.q.question,
+    chosen: choice >= 0 ? cur.choices[choice] : '(temps écoulé)',
+    correct: cur.choices[cur.correct],
+    ok
+  });
+
+  $$('.answer').forEach((b, i) => {
+    b.disabled = true;
+    if (i === cur.correct) b.classList.add('good');
+    else if (i === choice) b.classList.add('bad');
+  });
+  $('#btn-validate').hidden = true;
+
+  const fb = $('#feedback');
+  fb.className = 'show ' + (ok ? 'ok' : 'ko');
+  const title = ok ? 'Bonne réponse !' : (choice < 0 ? 'Temps écoulé.' : 'Ce n’est pas la bonne réponse.');
+  fb.innerHTML = `<h3>${title}</h3>
+    <div><strong>Bonne réponse :</strong> ${esc(cur.choices[cur.correct])}</div>
+    <p style="margin:10px 0 0">${esc(cur.q.explication)}</p>
+    ${cur.q.source ? `<div class="src">Source : ${esc(cur.q.source)}</div>` : ''}`;
+
+  const box = $('#quiz-box');
+  box.classList.remove('flash-ok', 'flash-ko'); void box.offsetWidth;
+  box.classList.add(ok ? 'flash-ok' : 'flash-ko');
+
+  const last = state.idx === state.deck.length - 1;
+  $('#btn-next').textContent = last ? 'Voir les résultats' : 'Question suivante';
+  $('#next-wrap').hidden = false;
+}
+
+$('#btn-next').onclick = () => {
+  if (state.idx === state.deck.length - 1) return showResults();
+  state.idx++;
+  renderQuestion();
+};
+
+/* ---------- Résultats ---------- */
+function showResults(){
+  clearInterval(state.timerId);
+  const total = state.deck.length;
+  const pct = Math.round(state.score / total * 100);
+  $('#score-big').textContent = `${state.score} / ${total}`;
+  $('#pct').textContent = `${pct} % de bonnes réponses`;
+  let msg;
+  if (pct >= 90) msg = 'Excellent ! Tu maîtrises le sujet. Maintenant, à toi de le faire vivre en en discutant avec tes camarades.';
+  else if (pct >= 70) msg = 'Très bien ! Quelques notions méritent encore d’être revues. Relis les explications qui t’ont surpris.';
+  else if (pct >= 50) msg = 'Pas mal. Prends le temps de lire les explications : elles aident à comprendre les enjeux.';
+  else msg = 'Continue ! Chaque explication est une occasion de progresser. Recommence et observe ce qui change.';
+  $('#message').textContent = msg;
+  $('#recap').innerHTML = state.log.map((r, i) => `
+    <li>
+      <span class="mark ${r.ok ? 'ok' : 'ko'}">${r.ok ? '✔' : '✘'}</span>
+      <strong>${i + 1}. ${esc(r.question)}</strong><br>
+      <small>Ta réponse : ${esc(r.chosen)}${r.ok ? '' : ' — Bonne réponse : ' + esc(r.correct)}</small>
+    </li>`).join('');
+  show('results');
+}
+
+/* ---------- Administration ---------- */
+let editingId = null;
+let adminOk = false;
+
+$('#btn-to-admin').onclick = () => { show('admin'); };
+$('#btn-login').onclick = () => {
+  if ($('#admin-pass').value === ADMIN_PASSWORD) {
+    adminOk = true;
+    $('#admin-login').classList.add('hidden');
+    $('#admin-panel').classList.remove('hidden');
+    $('#login-msg').textContent = '';
+    renderAdmin();
+  } else {
+    $('#login-msg').textContent = 'Mot de passe incorrect.';
+  }
+};
+$('#admin-pass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#btn-login').click(); });
+
+function renderAdmin(){
+  $('#count').textContent = questions.length;
+  $('#qlist').innerHTML = questions.map(q => `
+    <div class="qitem">
+      <div class="qt"><strong>${esc(q.question.slice(0, 120))}${q.question.length > 120 ? '…' : ''}</strong>
+        <small>${esc(q.categorie)} · bonne réponse : ${'ABCD'[q.bonne]}</small></div>
+      <div class="row" style="margin:0">
+        <button class="px-btn ghost" data-edit="${esc(q.id)}">Modifier</button>
+        <button class="px-btn danger" data-del="${esc(q.id)}">Supprimer</button>
+      </div>
+    </div>`).join('') || '<p class="hint">Aucune question.</p>';
+  renderExport();
+}
+
+/* Confirmation en deux clics (confirm() est bloqué dans cette fenêtre) */
+function twoStep(btn, action){
+  if (btn.dataset.armed === '1') { btn.dataset.armed = ''; action(); }
+  else {
+    btn.dataset.armed = '1';
+    const old = btn.textContent; btn.textContent = 'Confirmer ?';
+    setTimeout(() => { if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = old; } }, 3000);
+  }
+}
+
+$('#qlist').addEventListener('click', e => {
+  const ed = e.target.closest('[data-edit]');
+  const del = e.target.closest('[data-del]');
+  if (ed) fillForm(questions.find(q => q.id === ed.dataset.edit));
+  if (del) {
+    const id = del.dataset.del;
+    twoStep(del, () => {
+      questions = questions.filter(q => q.id !== id);
+      saveQuestions(); renderAdmin();
+      $('#form-msg').textContent = 'Question supprimée.';
+    });
+  }
+});
+
+function fillForm(q){
+  editingId = q ? q.id : null;
+  $('#form-title').textContent = q ? 'Modifier la question' : 'Nouvelle question';
+  $('#f-id').value = q ? q.id : '';
+  $('#f-cat').value = q ? q.categorie : '';
+  $('#f-q').value = q ? q.question : '';
+  for (let i = 0; i < 4; i++) $('#f-c' + i).value = q ? q.choix[i] : '';
+  $$('input[name=f-bonne]').forEach(r => r.checked = q ? Number(r.value) === q.bonne : false);
+  $('#f-exp').value = q ? q.explication : '';
+  $('#f-src').value = q ? (q.source || '') : '';
+  $('#form-msg').textContent = '';
+  $('#form-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#btn-new').onclick = () => fillForm(null);
+$('#btn-cancel').onclick = () => { fillForm(null); $('#form-title').textContent = 'Nouvelle question'; };
+
+$('#btn-save').onclick = () => {
+  const bonneRadio = $$('input[name=f-bonne]').find(r => r.checked);
+  const q = {
+    id: $('#f-id').value || ('q' + Date.now()),
+    categorie: $('#f-cat').value.trim(),
+    question: $('#f-q').value.trim(),
+    choix: [0, 1, 2, 3].map(i => $('#f-c' + i).value.trim()),
+    bonne: bonneRadio ? Number(bonneRadio.value) : -1,
+    explication: $('#f-exp').value.trim(),
+    source: $('#f-src').value.trim()
+  };
+  if (!q.categorie || !q.question || !q.explication || q.choix.some(c => !c) || q.bonne < 0) {
+    $('#form-msg').textContent = 'Merci de remplir la catégorie, la question, les 4 réponses, l’explication et de cocher la bonne réponse.';
+    return;
+  }
+  const idx = questions.findIndex(x => x.id === q.id);
+  if (idx >= 0) questions[idx] = q; else questions.push(q);
+  saveQuestions();
+  renderAdmin();
+  fillForm(null);
+  $('#form-msg').textContent = 'Question enregistrée.';
+};
+
+$('#btn-reset').onclick = () => twoStep($('#btn-reset'), () => {
+  questions = DEFAULT_QUESTIONS.map(q => ({ ...q, choix: q.choix.slice() }));
+  saveQuestions(); renderAdmin();
+  $('#import-msg').textContent = '';
+  $('#form-msg').textContent = 'Exemples restaurés.';
+});
+
+/* ---------- Export ---------- */
+let exportFormat = 'json';
+function toCSV(list){
+  const cell = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const header = ['id', 'categorie', 'question', 'choix_A', 'choix_B', 'choix_C', 'choix_D', 'bonne_reponse', 'explication', 'source'];
+  const rows = list.map(q => [q.id, q.categorie, q.question, ...q.choix, 'ABCD'[q.bonne], q.explication, q.source || ''].map(cell).join(';'));
+  return [header.map(cell).join(';'), ...rows].join('\r\n');
+}
+function renderExport(){
+  $('#export-out').value = exportFormat === 'json' ? JSON.stringify(questions, null, 2) : toCSV(questions);
+}
+$('#btn-show-json').onclick = () => { exportFormat = 'json'; renderExport(); $('#export-msg').textContent = ''; };
+$('#btn-show-csv').onclick = () => { exportFormat = 'csv'; renderExport(); $('#export-msg').textContent = ''; };
+$('#export-out').addEventListener('focus', e => e.target.select());
+$('#btn-copy').onclick = () => {
+  const txt = $('#export-out').value;
+  $('#export-out').select();
+  const done = () => $('#export-msg').textContent = 'Copié. Colle-le dans un fichier .' + exportFormat + '.';
+  const fail = () => $('#export-msg').textContent = 'Copie refusée : le texte est sélectionné, copie-le avec Ctrl+C (ou Cmd+C).';
+  try {
+    navigator.clipboard.writeText(txt).then(done, () => { document.execCommand && document.execCommand('copy') ? done() : fail(); });
+  } catch (e) { fail(); }
+};
+
+/* ---------- Import JSON ---------- */
+$('#import-file').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data) || !data.every(isValidQuestion)) throw new Error('format');
+      questions = data.map((q, i) => ({
+        id: q.id || ('q' + Date.now() + i),
+        categorie: q.categorie || 'Sans catégorie',
+        question: q.question,
+        choix: q.choix,
+        bonne: q.bonne,
+        explication: q.explication || '',
+        source: q.source || ''
+      }));
+      saveQuestions(); renderAdmin();
+      $('#import-msg').textContent = questions.length + ' question(s) importée(s).';
+    } catch (err) {
+      $('#import-msg').textContent = 'Fichier invalide : il doit contenir une liste de questions au format JSON exporté.';
+    }
+  };
+  reader.readAsText(file);
+});
+</script>
+</body>
+</html>

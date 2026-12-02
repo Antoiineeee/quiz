@@ -264,78 +264,11 @@ textarea.out{font:.85rem/1.4 "Courier New",monospace;min-height:220px;white-spac
 
 </main>
 
+<script src="questions.js"></script>
 <script>
-const STORAGE_KEY = 'quiz-democratie-questions-v1';
+const STORAGE_KEY = 'quiz-democratie-questions-v2';
 const ADMIN_PASSWORD = 'admin2026'; // Protection simple côté navigateur : à changer avant diffusion.
 const TIME_PER_QUESTION = 20;
-
-const DEFAULT_QUESTIONS = [
-  {
-    id: 'q1', categorie: 'Désinformation et réseaux sociaux',
-    question: 'La popularité fait-elle la vérité ? Une vidéo politique est visionnée 2 millions de fois et partagée par des milliers de personnes. Une autre vidéo, publiée par un média spécialisé, est beaucoup moins consultée. Quelle conclusion peut-on tirer ?',
-    choix: [
-      'La première vidéo est forcément plus fiable.',
-      'La deuxième est forcément plus fiable.',
-      'Le nombre de vues ne permet pas de déterminer la fiabilité d’une information.',
-      'La majorité des internautes ne peut pas se tromper.'
-    ],
-    bonne: 2,
-    explication: 'Le nombre de vues mesure la popularité, pas la véracité. Une information virale peut être fausse, et une information peu partagée peut être juste. Pour juger, il faut vérifier qui parle, sur quelle base, à quelle date, et recouper avec d’autres sources fiables.',
-    source: ''
-  },
-  {
-    id: 'q2', categorie: 'Laïcité',
-    question: 'Quelle loi pose en France le principe de séparation des Églises et de l’État ?',
-    choix: [
-      'La loi du 29 juillet 1881 sur la liberté de la presse.',
-      'La loi du 9 décembre 1905 concernant la séparation des Églises et de l’État.',
-      'La loi Veil de 1975.',
-      'La loi de finances annuelle.'
-    ],
-    bonne: 1,
-    explication: 'La loi de 1905 garantit la liberté de conscience et de culte, et fait de l’État un État qui ne reconnaît ni ne finance aucun culte. La loi de 1881 concerne la presse, et la loi Veil concerne l’IVG. La laïcité protège à la fois la liberté de croire et celle de ne pas croire.',
-    source: 'Loi du 9 décembre 1905, Légifrance'
-  },
-  {
-    id: 'q3', categorie: 'Liberté d’expression',
-    question: 'Quel texte fondateur affirme que la libre communication des pensées et des opinions est un droit précieux ?',
-    choix: [
-      'Le Code de la route.',
-      'La Déclaration des droits de l’homme et du citoyen de 1789 (article 11).',
-      'Le Code civil de 1804.',
-      'Le règlement intérieur d’une mairie.'
-    ],
-    bonne: 1,
-    explication: 'L’article 11 de la Déclaration de 1789 fait de la liberté d’expression un droit précieux. Cette liberté a des limites fixées par la loi, par exemple contre la diffamation, l’injure ou l’incitation à la haine. Où placer la frontière entre liberté et protection d’autrui ? C’est un débat démocratique.',
-    source: 'Déclaration des droits de l’homme et du citoyen, 1789, article 11'
-  },
-  {
-    id: 'q4', categorie: 'Désinformation et réseaux sociaux',
-    question: 'Quel réflexe permet le mieux de limiter la diffusion de fausses informations avant de les partager ?',
-    choix: [
-      'Partager vite pour être le premier informé.',
-      'Vérifier la source et recouper l’information avec des médias fiables.',
-      'Ne croire que les contenus qui ont beaucoup de « j’aime ».',
-      'Ne jamais lire l’article en entier.'
-    ],
-    bonne: 1,
-    explication: 'Vérifier la source et recouper les informations permet de repérer les fausses nouvelles. Partager trop vite, ou se fier au nombre de « j’aime », favorise au contraire leur diffusion. Ce réflexe s’appelle l’esprit critique.',
-    source: ''
-  },
-  {
-    id: 'q5', categorie: 'Démocratie',
-    question: 'Dans une démocratie représentative comme la France, qui vote la loi ?',
-    choix: [
-      'Le président de la République seul.',
-      'Le Parlement, composé de l’Assemblée nationale et du Sénat.',
-      'Les tribunaux.',
-      'Des citoyens tirés au sort.'
-    ],
-    bonne: 1,
-    explication: 'Le Parlement adopte la loi. Le président la promulgue, les tribunaux l’appliquent et le Conseil constitutionnel contrôle sa conformité à la Constitution. Dans une démocratie représentative, les citoyens élisent des représentants qui votent à leur place.',
-    source: 'Constitution du 4 octobre 1958, articles 24 et 61'
-  }
-];
 
 /* ---------- Utilitaires ---------- */
 const $ = s => document.querySelector(s);

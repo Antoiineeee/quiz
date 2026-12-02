@@ -96,6 +96,7 @@ h2{font-size:1.5rem;margin:8px 0 14px}
 .recap li .ko{color:#f87171}
 .recap small{color:var(--muted)}
 
+.theme{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 /* Admin */
 .field{margin:12px 0}
 .field label{display:block;font-weight:600;margin-bottom:6px}
@@ -173,6 +174,7 @@ textarea.out{font:.85rem/1.4 "Courier New",monospace;min-height:220px;white-spac
     <p class="center" id="pct" style="font-size:1.2rem;margin:0"></p>
     <p class="center" id="message" style="font-size:1.1rem;line-height:1.5;margin:18px 0 0"></p>
   </div>
+  <div class="box" id="bilan"></div>
   <div class="box">
     <h3 style="margin-top:0">Récapitulatif</h3>
     <ul class="recap" id="recap"></ul>
@@ -420,6 +422,7 @@ function validate(choice){
   const ok = choice === cur.correct;
   if (ok) state.score++;
   state.log.push({
+    categorie: cur.q.categorie,
     question: cur.q.question,
     chosen: choice >= 0 ? cur.choices[choice] : '(temps écoulé)',
     correct: cur.choices[cur.correct],
@@ -456,6 +459,31 @@ $('#btn-next').onclick = () => {
   renderQuestion();
 };
 
+/* ---------- Bilan par thème ---------- */
+const BILAN = {
+  "Démocratie": {
+    forte: "Tu maîtrises les fondements : pouvoir du peuple, élections, séparation des pouvoirs. Pour aller plus loin, interroge ce qui distingue une simple élection d’une démocratie complète : libertés, opposition, protection des minorités.",
+    moyenne: "Les bases sont là. Revois le rôle des élections, de la séparation des pouvoirs et du pluralisme, et rappelle-toi qu’une démocratie ne se résume pas au vote.",
+    faible: "Commence par revoir les notions de base : pouvoir du peuple, élections régulières, séparation des pouvoirs, pluralisme. Relis les explications des questions ratées."
+  },
+  "Laïcité": {
+    forte: "Tu distingues bien la liberté de conscience, la neutralité de l’État et la place des citoyens dans l’espace public. Tu peux expliquer pourquoi la laïcité protège à la fois les croyants et les non-croyants.",
+    moyenne: "Repère bien les deux niveaux : l’État est neutre, tandis que les citoyens gardent leur liberté de conscience et d’expression. Revois aussi le cadre de l’école publique.",
+    faible: "Reprends les bases : la liberté de conscience, la neutralité de l’État et la loi de 1905. Ces notions reviennent dans la plupart des questions."
+  },
+  "Liberté d’expression": {
+    forte: "Tu sais que la liberté d’expression est forte mais encadrée : elle protège la critique et la satire, tout en ayant des limites (diffamation, menaces, injure, incitation à la haine). Le débat contradictoire en est la condition.",
+    moyenne: "Revois la différence entre critiquer une idée, une décision ou une personne, et les propos qui relèvent de la loi (diffamation, menaces, haine).",
+    faible: "Reprends les limites de la liberté d’expression et le rôle du débat contradictoire. Demande-toi toujours : cette critique vise-t-elle une idée, ou attaque-t-elle une personne ?"
+  },
+  "Désinformation et réseaux sociaux": {
+    forte: "Tu as le bon réflexe : vérifier la source, la date et le contexte avant de partager. Pense aussi aux bulles informationnelles et aux contenus générés par l’intelligence artificielle.",
+    moyenne: "Retiens les réflexes de base : vérifier la source, recouper avec des médias fiables, repérer une image sortie de son contexte. Un grand nombre de vues ou de partages ne prouve rien.",
+    faible: "Commence par les réflexes simples : ne pas partager trop vite, vérifier qui parle et sur quelle base, comparer avec d’autres sources. Le nombre de « j’aime » ne garantit pas la vérité."
+  }
+};
+function bilanNiveau(pct){ return pct >= 80 ? 'forte' : pct >= 50 ? 'moyenne' : 'faible'; }
+
 /* ---------- Résultats ---------- */
 function showResults(){
   clearInterval(state.timerId);
@@ -475,6 +503,28 @@ function showResults(){
       <strong>${i + 1}. ${esc(r.question)}</strong><br>
       <small>Ta réponse : ${esc(r.chosen)}${r.ok ? '' : ' — Bonne réponse : ' + esc(r.correct)}</small>
     </li>`).join('');
+  // Bilan par thème
+  const par = {};
+  state.log.forEach(r => {
+    par[r.categorie] = par[r.categorie] || { ok: 0, total: 0 };
+    par[r.categorie].total++;
+    if (r.ok) par[r.categorie].ok++;
+  });
+  const cats = Object.keys(par);
+  const stats = cats.map(c => ({ c, pct: Math.round(par[c].ok / par[c].total * 100) }));
+  let html = '<h3 style="margin-top:0">Bilan par thème</h3>';
+  stats.forEach(({ c, pct }) => {
+    const texte = BILAN[c] ? BILAN[c][bilanNiveau(pct)] : '';
+    html += `<div class="theme">
+      <div class="row" style="justify-content:space-between;margin:0"><strong>${esc(c)}</strong><span>${par[c].ok} / ${par[c].total} (${pct} %)</span></div>
+      ${texte ? `<p style="margin:8px 0 0;line-height:1.5">${esc(texte)}</p>` : ''}
+    </div>`;
+  });
+  if (stats.length > 1) {
+    const faible = stats.slice().sort((a, b) => a.pct - b.pct)[0];
+    html += `<p style="margin:14px 0 0"><strong>Point à revoir en priorité :</strong> ${esc(faible.c)}.</p>`;
+  }
+  $('#bilan').innerHTML = html;
   show('results');
 }
 

@@ -97,6 +97,21 @@ h2{font-size:1.5rem;margin:8px 0 14px}
 .recap small{color:var(--muted)}
 
 .theme{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+/* Situations réelles (mission président) */
+.scene{width:100%;max-width:640px;height:auto;display:block;margin:0 auto;image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid #05071a;border-radius:6px;box-shadow:0 0 0 3px #1f6bff,0 0 30px rgba(63,208,255,.35)}
+.scanlines{position:relative}
+.scanlines::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.12) 3px)}
+.bubble{background:#fff;color:#0a1440;border-radius:12px;padding:12px 16px;margin:16px 0 0;font-weight:700;line-height:1.45}
+.home-link{background:none;border:2px solid rgba(255,255,255,.35);color:var(--muted);font:700 .8rem "Courier New",monospace;padding:8px 14px;border-radius:6px;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
+.home-link:hover{color:#fff;border-color:#fff}
+.pts{font:800 1.4rem "Courier New",monospace;margin:0 0 6px}
+.pts.pos{color:#4ade80}.pts.mid{color:#fbbf24}.pts.neg{color:#f87171}
+#sim-feedback{display:none;margin-top:18px;padding:16px;border-radius:14px;background:rgba(0,0,0,.25);border-left:6px solid var(--muted);line-height:1.55}
+#sim-feedback.show{display:block;animation:fade .4s ease}
+#sim-feedback.pos{border-color:var(--ok)}
+#sim-feedback.mid{border-color:#f59e0b}
+#sim-feedback.neg{border-color:var(--ko)}
+.answer.mid{background:#d97706!important;outline:none}
 /* Admin */
 .field{margin:12px 0}
 .field label{display:block;font-weight:600;margin-bottom:6px}
@@ -264,8 +279,78 @@ textarea.out{font:.85rem/1.4 "Courier New",monospace;min-height:220px;white-spac
   </div>
 </section>
 
+
+<!-- MISSION PRÉSIDENT : PRINCIPE -->
+<section id="sim-intro" class="screen" aria-labelledby="sim-intro-title">
+  <h1 id="sim-intro-title" style="font-size:clamp(1.6rem,4.2vw,2.6rem)"><span class="grad">Mission : vous êtes le président de la République</span></h1>
+  <div class="box">
+    <p style="line-height:1.6">Votre mission : gouverner la France en protégeant la démocratie, les libertés fondamentales et les principes de la République.</p>
+    <p style="line-height:1.6">À chaque étape, une crise vous est présentée. Vous devez choisir la décision qui vous semble la plus adaptée. Attention : vos choix auront des conséquences sur la confiance des citoyens, la liberté d’expression, la cohésion sociale et le fonctionnement démocratique du pays.</p>
+    <h3>Principe des points</h3>
+    <ul style="line-height:1.7">
+      <li><strong>5 points</strong> : décision la plus adaptée à la situation.</li>
+      <li><strong>3 points</strong> : décision acceptable, mais qui présente des limites.</li>
+      <li><strong>-2 points</strong> : décision qui menace les libertés, les principes démocratiques ou ne répond pas correctement au problème.</li>
+    </ul>
+    <p style="line-height:1.6">Une décision mauvaise fait donc perdre 2 points. Il y a 20 situations, soit 100 points au maximum.</p>
+  </div>
+  <div class="center"><button class="px-btn big" id="btn-sim-start">Commencer la mission</button></div>
+  <div class="center" style="margin-top:20px"><button class="home-link" data-go="home">Accueil</button></div>
+</section>
+
+<!-- MISSION PRÉSIDENT : ÉCRAN DE SITUATION -->
+<section id="sim-brief" class="screen" aria-labelledby="brief-title">
+  <div class="meta"><span id="brief-n"></span><span id="brief-theme" class="badge"></span></div>
+  <div class="bar"><div id="brief-bar"></div></div>
+  <div class="box scanlines" style="margin-top:20px">
+    <h2 id="brief-title" style="margin-top:0"></h2>
+    <p id="brief-contexte" style="line-height:1.6"></p>
+    <p id="brief-question" style="font-weight:700;margin-bottom:0"></p>
+  </div>
+  <div class="center"><button class="px-btn big" id="btn-brief">Entrer dans le bureau</button></div>
+  <div class="center" style="margin-top:20px"><button class="home-link" data-go="home">Accueil</button></div>
+</section>
+
+<!-- MISSION PRÉSIDENT : BUREAU DE L’ÉLYSÉE -->
+<section id="sim-play" class="screen" aria-live="polite">
+  <div class="meta"><span id="play-n"></span><span>Score : <strong id="sim-score">0</strong></span></div>
+  <div class="bar"><div id="play-bar"></div></div>
+  <div class="box scanlines" style="margin-top:16px;padding:14px">
+    <canvas id="scene" width="200" height="150" class="scene" aria-label="Bureau de l’Élysée, le président est assis derrière son bureau"></canvas>
+    <p class="bubble" id="play-question"></p>
+    <div class="answers" id="sim-answers" style="margin-top:16px"></div>
+    <div class="center" style="margin-top:18px"><button class="px-btn big" id="btn-sim-validate" disabled>Valider</button></div>
+    <div id="sim-feedback" role="status"></div>
+    <div class="center" id="sim-next-wrap" style="margin-top:16px" hidden><button class="px-btn" id="btn-sim-next">Situation suivante</button></div>
+  </div>
+  <div class="center" style="margin-top:14px"><button class="home-link" data-go="home">Accueil</button></div>
+</section>
+
+<!-- MISSION PRÉSIDENT : BILAN -->
+<section id="sim-end" class="screen" aria-labelledby="end-title">
+  <h2 id="end-title" class="center"><span class="grad">Bilan présidentiel</span></h2>
+  <div class="box">
+    <div class="score-big" id="end-score"></div>
+    <p class="center" id="end-titre" style="font-size:1.2rem;margin:0"></p>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Par thème</h3>
+    <div id="end-themes"></div>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Pour devenir un président qui protège la démocratie</h3>
+    <div id="end-conseils"></div>
+  </div>
+  <div class="box"><p id="end-message" style="line-height:1.6;margin:0"></p></div>
+  <div class="row">
+    <button class="px-btn" id="btn-sim-again">Recommencer la mission</button>
+    <button class="px-btn ghost" data-go="home">Accueil</button>
+  </div>
+</section>
+
 </main>
 
+<script src="situations.js"></script>
 <script src="questions.js"></script>
 <script>
 const STORAGE_KEY = 'quiz-democratie-questions-v2';
@@ -350,11 +435,13 @@ function renderCategories(){
     cats.map(c => {
       const n = questions.filter(q => q.categorie === c).length;
       return `<button class="px-btn cat-btn" data-cat="${esc(c)}">${esc(c)}<small>${n} question(s)</small></button>`;
-    }).join('');
+    }).join('') + `<button class="px-btn cat-btn" data-sim="1" style="--c:var(--c2)">Situations réelles<small>Mission président · 20 situations</small></button>`;
 }
 $('#cat-list').addEventListener('click', e => {
-  const b = e.target.closest('[data-cat]');
-  if (b) startQuiz(b.dataset.cat);
+  const b = e.target.closest('[data-cat],[data-sim]');
+  if (!b) return;
+  if (b.dataset.sim) startSimulation();
+  else startQuiz(b.dataset.cat);
 });
 
 /* ---------- Quiz ---------- */
@@ -526,6 +613,210 @@ function showResults(){
   }
   $('#bilan').innerHTML = html;
   show('results');
+}
+
+/* ---------- Situations réelles : mission président ---------- */
+const sceneCanvas = $('#scene');
+const sg = sceneCanvas.getContext('2d');
+const sim = { idx: 0, score: 0, log: [], selected: -1, locked: false };
+const maxPts = s => Math.max(...s.choix.map(c => c.points));
+const TOTAL_POSSIBLE = SITUATIONS.reduce((a, s) => a + maxPts(s), 0);
+const CONSEILS_PRESIDENT = {
+  "Démocratie et fonctionnement des institutions": "Respectez le résultat des élections et les procédures. Acceptez le débat parlementaire et l’opposition : ne contournez jamais les institutions pour imposer une décision, et écoutez les citoyens avant de trancher.",
+  "Laïcité et liberté de conscience": "Distinguez la neutralité de l’État, qui s’impose aux institutions, de la liberté de conscience des citoyens. Refusez toute discrimination et tout favoritisme fondé sur la religion, et privilégiez la pédagogie à l’interdiction.",
+  "Liberté d’expression et liberté de la presse": "Protégez les journalistes et les critiques, même lorsqu’elles vous visent. Répondez par le débat, et ne recourez au droit que pour les propos réellement illégaux, avec des garanties pour les personnes.",
+  "Désinformation et réseaux sociaux": "Informez vite, de façon transparente et vérifiable. Expliquez les méthodes de manipulation plutôt que de censurer largement, et ne combattez jamais la désinformation par une autre désinformation."
+};
+
+/* Dessin de la scène en pixels (vue de face, style borne d’arcade) */
+function px(x, y, w, h, col){ sg.fillStyle = col; sg.fillRect(x, y, w, h); }
+function disc(cx, cy, rx, ry, col){
+  sg.fillStyle = col;
+  for (let y = -ry; y <= ry; y++) {
+    const w = Math.round(rx * Math.sqrt(1 - (y * y) / (ry * ry)));
+    sg.fillRect(cx - w, cy + y, 2 * w + 1, 1);
+  }
+}
+const LIVRES = ['#c0392b', '#2e86de', '#f1c40f', '#27ae60', '#8e44ad', '#ecf0f1', '#e67e22'];
+function drawScene(humeur){
+  sg.imageSmoothingEnabled = false;
+  // mur et motif
+  px(0, 0, 200, 150, '#16215a');
+  for (let y = 0; y < 100; y += 8) px(0, y, 200, 1, '#1c2c70');
+  // fenêtres avec jardin
+  [[30, 14], [138, 14]].forEach(([x, y]) => {
+    px(x - 3, y - 3, 38, 54, '#d8c39a');
+    px(x, y, 32, 48, '#8fd3ff');
+    px(x, y, 32, 8, '#bfe9ff');
+    px(x, y + 30, 32, 18, '#2f9a3e');
+    px(x, y + 36, 32, 12, '#1f7a31');
+    disc(x + 8, y + 26, 5, 5, '#2b7d36');
+    disc(x + 24, y + 24, 6, 6, '#23692d');
+    px(x + 7, y + 30, 2, 6, '#5b3a1e');
+    px(x + 23, y + 30, 2, 6, '#5b3a1e');
+    px(x + 15, y, 2, 48, '#d8c39a');
+    px(x, y + 22, 32, 2, '#d8c39a');
+  });
+  // drapeaux français de chaque côté
+  [4, 190].forEach(x => {
+    px(x, 18, 1, 100, '#c9b48a');
+    px(x + 1, 18, 3, 22, '#0055a4');
+    px(x + 4, 18, 3, 22, '#ffffff');
+    px(x + 7, 18, 3, 22, '#ef4135');
+  });
+  // bibliothèque avec livres
+  px(72, 12, 56, 60, '#5a3418');
+  px(75, 15, 50, 54, '#2e1a0c');
+  [27, 43, 59].forEach(y => px(75, y, 50, 2, '#7a4a22'));
+  [15, 31, 47].forEach(y => {
+    for (let x = 77; x < 122; x += 4) px(x, y, 3, 11, LIVRES[(x + y) % LIVRES.length]);
+  });
+  // lueur de la lampe
+  sg.globalAlpha = 0.15; disc(165, 90, 20, 12, '#ffe27a'); sg.globalAlpha = 1;
+  // président (assis derrière le bureau)
+  px(80, 88, 40, 30, '#1c2340');
+  px(96, 86, 8, 6, '#d9a07a');
+  px(97, 88, 6, 12, '#f4f4f4');
+  px(99, 90, 2, 10, '#2e86de');
+  px(98, 88, 4, 2, '#2e86de');
+  px(90, 88, 6, 12, '#262e52');
+  px(104, 88, 6, 12, '#262e52');
+  px(88, 93, 2, 2, '#0055a4'); px(88, 95, 2, 1, '#ffffff'); px(88, 96, 2, 1, '#ef4135');
+  disc(100, 72, 10, 12, '#4a2c17');
+  disc(100, 74, 8, 10, '#e6b08a');
+  px(91, 72, 2, 4, '#e6b08a'); px(107, 72, 2, 4, '#e6b08a');
+  px(94, 68, 4, 1, '#3b2414'); px(102, 68, 4, 1, '#3b2414');
+  px(95, 71, 2, 2, '#111'); px(103, 71, 2, 2, '#111');
+  px(100, 73, 2, 3, '#c98f66');
+  const bouche = '#7a2e2e';
+  if (humeur === 'bien') { px(96, 78, 1, 1, bouche); px(97, 79, 6, 1, bouche); px(103, 78, 1, 1, bouche); }
+  else if (humeur === 'moyen') { px(96, 79, 8, 1, bouche); }
+  else if (humeur === 'mal') { px(96, 80, 1, 1, bouche); px(97, 79, 6, 1, bouche); px(103, 80, 1, 1, bouche); px(108, 66, 2, 4, '#7cc4ff'); }
+  // bureau
+  px(0, 98, 200, 52, '#6b3f1d');
+  px(0, 98, 200, 3, '#8a5a2b');
+  px(8, 112, 84, 1, '#4f2e14'); px(108, 112, 84, 1, '#4f2e14'); px(8, 130, 84, 1, '#4f2e14');
+  px(56, 101, 88, 9, '#1f5f3a');              // sous-main
+  px(112, 103, 22, 6, '#f4f4f4');             // dossiers
+  px(36, 99, 8, 5, '#1b1b1b');                // pot à crayons
+  px(37, 92, 1, 7, '#f1c40f'); px(40, 91, 1, 8, '#e74c3c');
+  px(64, 94, 9, 7, '#ffffff'); px(64, 94, 9, 1, '#5b3a1e'); px(73, 96, 2, 3, '#ffffff'); // tasse
+  px(160, 94, 12, 3, '#c9b48a'); px(165, 80, 2, 14, '#c9b48a');   // lampe
+  px(157, 74, 16, 6, '#f1c40f'); px(160, 80, 10, 2, '#d4a017');
+  px(120, 96, 1, 6, '#222'); px(123, 95, 1, 7, '#2e86de');         // stylos
+  // mains posées sur le bureau
+  px(82, 96, 9, 6, '#d9a07a'); px(109, 96, 9, 6, '#d9a07a');
+  px(84, 100, 6, 1, '#b97f5c'); px(111, 100, 6, 1, '#b97f5c');
+}
+
+function startSimulation(){
+  sim.idx = 0; sim.score = 0; sim.log = [];
+  show('sim-intro');
+}
+function showBrief(){
+  const s = SITUATIONS[sim.idx];
+  $('#brief-n').textContent = `Situation ${sim.idx + 1} / ${SITUATIONS.length}`;
+  $('#brief-theme').textContent = THEMES_SITUATIONS[s.theme] || s.theme;
+  $('#brief-bar').style.width = (sim.idx / SITUATIONS.length * 100) + '%';
+  $('#brief-title').textContent = s.titre;
+  $('#brief-contexte').textContent = s.contexte;
+  $('#brief-question').textContent = s.question;
+  show('sim-brief');
+}
+function showPlay(){
+  const s = SITUATIONS[sim.idx];
+  sim.selected = -1; sim.locked = false;
+  $('#play-n').textContent = `Situation ${sim.idx + 1} / ${SITUATIONS.length}`;
+  $('#play-bar').style.width = (sim.idx / SITUATIONS.length * 100) + '%';
+  $('#sim-score').textContent = `${sim.score} / ${TOTAL_POSSIBLE}`;
+  $('#play-question').textContent = s.question;
+  $('#sim-answers').innerHTML = s.choix.map((c, i) =>
+    `<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span>${esc(c.texte)}</button>`).join('');
+  $('#btn-sim-validate').disabled = true;
+  $('#btn-sim-validate').hidden = false;
+  const fb = $('#sim-feedback'); fb.className = ''; fb.innerHTML = '';
+  $('#sim-next-wrap').hidden = true;
+  drawScene('neutre');
+  show('sim-play');
+}
+
+$('#btn-sim-start').onclick = () => { sim.idx = 0; sim.score = 0; sim.log = []; showBrief(); };
+$('#btn-brief').onclick = () => showPlay();
+$('#sim-answers').addEventListener('click', e => {
+  const b = e.target.closest('.answer');
+  if (!b || sim.locked) return;
+  sim.selected = Number(b.dataset.i);
+  $$('#sim-answers .answer').forEach(x => x.classList.toggle('selected', x === b));
+  $('#btn-sim-validate').disabled = false;
+});
+$('#btn-sim-validate').onclick = () => { if (sim.selected >= 0) validateSim(sim.selected); };
+
+function validateSim(i){
+  if (sim.locked) return;
+  sim.locked = true;
+  const s = SITUATIONS[sim.idx];
+  const ch = s.choix[i];
+  const meilleur = maxPts(s);
+  sim.score += ch.points;
+  sim.log.push({ idx: sim.idx, points: ch.points, max: meilleur });
+  $('#sim-score').textContent = `${sim.score} / ${TOTAL_POSSIBLE}`;
+  const cls = ch.points >= 5 ? 'pos' : ch.points > 0 ? 'mid' : 'neg';
+  drawScene(ch.points >= 5 ? 'bien' : ch.points > 0 ? 'moyen' : 'mal');
+  $$('#sim-answers .answer').forEach((b, k) => {
+    b.disabled = true;
+    const p = s.choix[k].points;
+    if (p === meilleur) b.classList.add('good');
+    else if (k === i && p < 0) b.classList.add('bad');
+    else if (k === i && p > 0) b.classList.add('mid');
+  });
+  $('#btn-sim-validate').hidden = true;
+  const meilleurTexte = s.choix.find(c => c.points === meilleur);
+  const fb = $('#sim-feedback');
+  fb.className = 'show ' + cls;
+  fb.innerHTML = `
+    <p class="pts ${cls}">${ch.points > 0 ? '+' : ''}${ch.points} point${Math.abs(ch.points) > 1 ? 's' : ''}</p>
+    <div><strong>Votre décision :</strong> ${esc(ch.correction)}</div>
+    ${ch.points < meilleur ? `<div style="margin-top:10px"><strong>Décision la plus adaptée :</strong> ${esc(meilleurTexte.correction)}</div>` : ''}`;
+  $('#btn-sim-next').textContent = sim.idx === SITUATIONS.length - 1 ? 'Voir le bilan' : 'Situation suivante';
+  $('#sim-next-wrap').hidden = false;
+}
+
+$('#btn-sim-next').onclick = () => {
+  if (sim.idx === SITUATIONS.length - 1) return showSimEnd();
+  sim.idx++;
+  showBrief();
+};
+$('#btn-sim-again').onclick = () => { sim.idx = 0; sim.score = 0; sim.log = []; showBrief(); };
+
+function bilanPresident(score){
+  if (score >= 85) return "Président protecteur de la démocratie";
+  if (score >= 65) return "Président attentif aux libertés, mais perfectible";
+  if (score >= 40) return "Président confronté à des choix difficiles";
+  return "Votre manière de gouverner fragilise les principes démocratiques";
+}
+function showSimEnd(){
+  const score = sim.score;
+  $('#end-score').textContent = `${score} / ${TOTAL_POSSIBLE} points`;
+  $('#end-titre').textContent = bilanPresident(score);
+  const stats = Object.keys(THEMES_SITUATIONS).map(t => {
+    const rows = sim.log.filter(r => SITUATIONS[r.idx].theme === t);
+    const got = rows.reduce((a, r) => a + r.points, 0);
+    const possible = rows.reduce((a, r) => a + r.max, 0);
+    return { t, got, possible, pct: possible ? got / possible : 0 };
+  });
+  $('#end-themes').innerHTML = stats.map(s => `
+    <div class="theme"><div class="row" style="justify-content:space-between;margin:0">
+      <strong>${esc(THEMES_SITUATIONS[s.t])}</strong><span>${s.got} / ${s.possible} points</span>
+    </div></div>`).join('');
+  const faibles = stats.slice().sort((a, b) => a.pct - b.pct).slice(0, 2).filter(s => s.pct < 1);
+  const pourcent = Math.round(score / TOTAL_POSSIBLE * 100);
+  $('#end-conseils').innerHTML =
+    `<p style="line-height:1.6">Votre score est de <strong>${score}</strong> points sur ${TOTAL_POSSIBLE} possibles, soit ${pourcent} %.</p>` +
+    (faibles.length
+      ? faibles.map(s => `<p style="line-height:1.6"><strong>${esc(THEMES_SITUATIONS[s.t])} :</strong> ${esc(CONSEILS_PRESIDENT[s.t])}</p>`).join('')
+      : `<p style="line-height:1.6">Toutes vos décisions étaient les plus adaptées à chaque situation.</p>`);
+  $('#end-message').textContent = MESSAGE_FINAL;
+  show('sim-end');
 }
 
 /* ---------- Administration ---------- */

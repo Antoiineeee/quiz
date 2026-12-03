@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Information et opinions dans notre démocratie aujourd’hui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0a1440; --navy2:#101e5c; --blue:#1f6bff; --cyan:#3fd0ff; --violet:#8b5cf6;
@@ -97,21 +100,85 @@ h2{font-size:1.5rem;margin:8px 0 14px}
 .recap small{color:var(--muted)}
 
 .theme{background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-/* Situations réelles (mission président) */
-.scene{width:100%;max-width:640px;height:auto;display:block;margin:0 auto;image-rendering:pixelated;image-rendering:crisp-edges;border:4px solid #05071a;border-radius:6px;box-shadow:0 0 0 3px #1f6bff,0 0 30px rgba(63,208,255,.35)}
-.scanlines{position:relative}
-.scanlines::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.12) 3px)}
-.bubble{background:#fff;color:#0a1440;border-radius:12px;padding:12px 16px;margin:16px 0 0;font-weight:700;line-height:1.45}
-.home-link{background:none;border:2px solid rgba(255,255,255,.35);color:var(--muted);font:700 .8rem "Courier New",monospace;padding:8px 14px;border-radius:6px;cursor:pointer;text-transform:uppercase;letter-spacing:1px}
-.home-link:hover{color:#fff;border-color:#fff}
-.pts{font:800 1.4rem "Courier New",monospace;margin:0 0 6px}
-.pts.pos{color:#4ade80}.pts.mid{color:#fbbf24}.pts.neg{color:#f87171}
-#sim-feedback{display:none;margin-top:18px;padding:16px;border-radius:14px;background:rgba(0,0,0,.25);border-left:6px solid var(--muted);line-height:1.55}
+/* ===== Mission président : borne d’arcade ===== */
+.cabinet{max-width:800px;margin:6px auto 0;background:linear-gradient(180deg,#2a1a6b,#140c45 55%,#0d0833);border-radius:24px 24px 10px 10px;padding:12px 12px 16px;box-shadow:0 0 0 4px #05071a,inset 0 0 0 3px #8b5cf6,0 24px 50px rgba(0,0,0,.55)}
+.marquee{font-family:"Press Start 2P","Courier New",monospace;text-align:center;padding:13px 8px;margin-bottom:12px;border-radius:14px 14px 4px 4px;background:linear-gradient(90deg,#1f6bff,#8b5cf6,#3fd0ff,#1f6bff);background-size:300% 100%;animation:marq 8s linear infinite;color:#fff;font-size:clamp(.62rem,2.3vw,1rem);letter-spacing:2px;text-shadow:2px 2px 0 #05071a;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25),inset 0 -6px 0 rgba(0,0,0,.2)}
+@keyframes marq{to{background-position:300% 0}}
+.crt{position:relative;background:#02030a;border:8px solid #05071a;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #1f6bff,0 0 26px rgba(63,208,255,.35)}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:repeating-linear-gradient(to bottom,transparent 0,transparent 2px,rgba(0,0,0,.14) 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.42))}
+.pixel-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;background:#16215a}
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:8px;padding:8px;font:clamp(.45rem,1.6vw,.68rem)/1 "Press Start 2P","Courier New",monospace;color:#fff;text-shadow:2px 2px 0 #000;z-index:4;pointer-events:none}
+.hud span{background:rgba(5,7,26,.72);padding:6px 8px;border-radius:3px;box-shadow:0 0 0 2px rgba(63,208,255,.5)}
+.deck{background:linear-gradient(180deg,#1b1260,#120b44);margin-top:14px;border-radius:12px;padding:16px;box-shadow:inset 0 0 0 2px rgba(139,92,246,.45)}
+.arcade-title{font:clamp(.78rem,2.5vw,1.15rem)/1.6 "Press Start 2P","Courier New",monospace;color:#3fd0ff;margin:4px 0 12px}
+.arcade-sub{font:clamp(.62rem,2vw,.85rem)/1.6 "Press Start 2P","Courier New",monospace;color:#c4b5fd;margin:18px 0 8px}
+.rules{display:grid;gap:10px;margin:10px 0}
+.rule{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);padding:10px 12px;border-radius:8px;line-height:1.45}
+.chip{flex:0 0 auto;min-width:54px;text-align:center;font:.78rem "Press Start 2P","Courier New",monospace;padding:9px 6px;border-radius:4px;color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.chip.pos{background:#16a34a}.chip.mid{background:#d97706}.chip.neg{background:#dc2626}
+.blink-soft{animation:blinkSoft 1.6s ease-in-out infinite}
+@keyframes blinkSoft{50%{filter:brightness(1.35)}}
+.sim-home{margin-top:14px}
+.home-link{background:none;border:2px solid rgba(255,255,255,.35);color:var(--muted);font:.6rem "Press Start 2P","Courier New",monospace;padding:8px 12px;border-radius:6px;cursor:pointer;letter-spacing:1px}
+.home-link:hover,.home-link:focus-visible{color:#fff;border-color:#fff}
+.progress{height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s}
+
+/* Écran « flash info » */
+.brief{position:relative;padding:46px 18px 52px;background:radial-gradient(ellipse at top,#1a3a8f,#0a1440 70%);color:#eaf2ff;min-height:300px;cursor:pointer}
+.brief-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.live{background:#e11d48;color:#fff;font:.58rem "Press Start 2P","Courier New",monospace;padding:7px 8px;animation:blinkLive 1s steps(2) infinite}
+.brief-theme{font:.55rem/1.6 "Press Start 2P","Courier New",monospace;color:#9fdcff}
+@keyframes blinkLive{50%{opacity:.55}}
+.brief h2{font:clamp(.72rem,2.4vw,1.05rem)/1.6 "Press Start 2P","Courier New",monospace;color:#3fd0ff;margin:4px 0 14px}
+.brief p{line-height:1.65;margin:0 0 12px;font-size:clamp(.95rem,2.2vw,1.06rem)}
+.brief-q{font-weight:800;color:#fff;border-left:4px solid #8b5cf6;padding-left:10px;min-height:1.6em}
+.caret::after{content:"▌";color:#3fd0ff;animation:blinkLive .7s steps(2) infinite}
+.ticker{position:absolute;left:0;right:0;bottom:0;background:#e11d48;color:#fff;font:.55rem "Press Start 2P","Courier New",monospace;white-space:nowrap;overflow:hidden;padding:8px 0;z-index:2}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+.skip-hint{font-size:.8rem;color:#9fb3ff;margin-top:6px}
+
+/* Effets de réaction */
+.pop{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);font:clamp(1.3rem,6vw,2.6rem) "Press Start 2P","Courier New",monospace;text-shadow:3px 3px 0 #000,-1px -1px 0 #000;opacity:0;z-index:6;pointer-events:none}
+.pop.go{animation:pop 1.4s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}70%{opacity:1;transform:translate(-50%,-75%) scale(1)}100%{opacity:0;transform:translate(-50%,-105%)}}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:3}
+.flash.pos{background:#4ade80;animation:fl .8s ease-out}
+.flash.mid{background:#fbbf24;animation:fl .8s ease-out}
+.flash.neg{background:#ef4444;animation:fl .8s ease-out}
+@keyframes fl{0%{opacity:.45}100%{opacity:0}}
+.crt.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translate(0)}15%{transform:translate(-7px,2px)}30%{transform:translate(6px,-2px)}45%{transform:translate(-5px,1px)}60%{transform:translate(4px,0)}80%{transform:translate(-2px,0)}}
+
+/* Décision */
+.bubble{position:relative;background:#fff;color:#0a1440;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-weight:800;line-height:1.45}
+.recall{margin:0 0 14px;background:rgba(255,255,255,.06);border-radius:8px;padding:8px 12px}
+.recall summary{cursor:pointer;color:var(--muted);font-weight:600}
+.recall p{line-height:1.6;margin:8px 0 2px}
+#sim-answers .answer{padding-right:50px}
+@media(max-width:520px){#sim-answers .answer{padding-left:56px;padding-right:40px}.answer .tag{right:6px;top:6px}}
+.answer .tag{position:absolute;right:10px;top:10px;font:.62rem "Press Start 2P","Courier New",monospace;padding:5px 6px;border-radius:3px;background:rgba(0,0,0,.4)}
+.answer.mid{background:#d97706!important;outline:none}
+.answer.dim{opacity:.55}
+.keys{font-size:.82rem;color:#9fb3ff;text-align:center;margin:10px 0 0}
+#sim-feedback{display:none;margin-top:18px;padding:16px;border-radius:14px;background:rgba(0,0,0,.28);border-left:6px solid var(--muted);line-height:1.55}
 #sim-feedback.show{display:block;animation:fade .4s ease}
 #sim-feedback.pos{border-color:var(--ok)}
 #sim-feedback.mid{border-color:#f59e0b}
 #sim-feedback.neg{border-color:var(--ko)}
-.answer.mid{background:#d97706!important;outline:none}
+.pts{font:1.05rem "Press Start 2P","Courier New",monospace;margin:0 0 10px}
+.pts.pos{color:#4ade80}.pts.mid{color:#fbbf24}.pts.neg{color:#f87171}
+
+/* Bilan */
+.tranches{display:grid;gap:6px;margin:14px 0}
+.tranche{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:9px 12px;border-radius:6px;background:rgba(255,255,255,.05);color:var(--muted)}
+.tranche.on{background:linear-gradient(90deg,#1f6bff,#8b5cf6);color:#fff;font-weight:700}
+.tbar{height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:8px}
+.tbar>div{height:100%;background:linear-gradient(90deg,#3fd0ff,#8b5cf6)}
+.lost{margin:8px 0 0;padding-left:18px;color:#dfe5ff;font-size:.95rem;line-height:1.5}
+.lost li{margin-bottom:6px}
+.final{margin-top:16px;padding:14px;border-radius:10px;background:rgba(0,0,0,.25);line-height:1.65;border-left:4px solid #3fd0ff}
 /* Admin */
 .field{margin:12px 0}
 .field label{display:block;font-weight:600;margin-bottom:6px}
@@ -129,6 +196,7 @@ textarea{min-height:70px;resize:vertical}
 textarea.out{font:.85rem/1.4 "Courier New",monospace;min-height:220px;white-space:pre}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .hidden{display:none!important}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -282,70 +350,89 @@ textarea.out{font:.85rem/1.4 "Courier New",monospace;min-height:220px;white-spac
 
 <!-- MISSION PRÉSIDENT : PRINCIPE -->
 <section id="sim-intro" class="screen" aria-labelledby="sim-intro-title">
-  <h1 id="sim-intro-title" style="font-size:clamp(1.6rem,4.2vw,2.6rem)"><span class="grad">Mission : vous êtes le président de la République</span></h1>
-  <div class="box">
-    <p style="line-height:1.6">Votre mission : gouverner la France en protégeant la démocratie, les libertés fondamentales et les principes de la République.</p>
-    <p style="line-height:1.6">À chaque étape, une crise vous est présentée. Vous devez choisir la décision qui vous semble la plus adaptée. Attention : vos choix auront des conséquences sur la confiance des citoyens, la liberté d’expression, la cohésion sociale et le fonctionnement démocratique du pays.</p>
-    <h3>Principe des points</h3>
-    <ul style="line-height:1.7">
-      <li><strong>5 points</strong> : décision la plus adaptée à la situation.</li>
-      <li><strong>3 points</strong> : décision acceptable, mais qui présente des limites.</li>
-      <li><strong>-2 points</strong> : décision qui menace les libertés, les principes démocratiques ou ne répond pas correctement au problème.</li>
-    </ul>
-    <p style="line-height:1.6">Une décision mauvaise fait donc perdre 2 points. Il y a 20 situations, soit 100 points au maximum.</p>
+  <div class="cabinet">
+    <div class="marquee">★ MISSION ÉLYSÉE ★</div>
+    <div class="crt">
+      <div class="hud"><span>MISSION</span><span>INSERT COIN</span></div>
+      <canvas id="scene-intro" width="320" height="180" class="pixel-canvas" role="img" aria-label="Le président est assis derrière le bureau de l’Élysée, entre deux drapeaux français"></canvas>
+    </div>
+    <div class="deck">
+      <h2 class="arcade-title" id="sim-intro-title">Vous êtes le président de la République</h2>
+      <p style="line-height:1.6;margin-top:0">Votre mission : gouverner la France en protégeant la démocratie, les libertés fondamentales et les principes de la République.</p>
+      <p style="line-height:1.6">À chaque étape, une crise vous est présentée. Vous devez choisir la décision qui vous semble la plus adaptée. Attention : vos choix auront des conséquences sur la confiance des citoyens, la liberté d’expression, la cohésion sociale et le fonctionnement démocratique du pays.</p>
+      <h3 class="arcade-sub">Règle des points</h3>
+      <div class="rules">
+        <div class="rule"><span class="chip pos">+5</span><span>Décision la plus adaptée à la situation.</span></div>
+        <div class="rule"><span class="chip mid">+3</span><span>Décision acceptable, mais qui présente des limites.</span></div>
+        <div class="rule"><span class="chip neg">−2</span><span>Décision qui menace les libertés, les principes démocratiques ou qui ne répond pas correctement au problème.</span></div>
+      </div>
+      <p class="hint">20 situations, 100 points possibles. Une mauvaise décision fait perdre 2 points : le score peut donc descendre sous zéro.</p>
+      <div class="center" style="margin-top:14px"><button class="px-btn big blink-soft" id="btn-sim-start">Commencer la mission</button></div>
+    </div>
   </div>
-  <div class="center"><button class="px-btn big" id="btn-sim-start">Commencer la mission</button></div>
-  <div class="center" style="margin-top:20px"><button class="home-link" data-go="home">Accueil</button></div>
+  <div class="center sim-home"><button class="home-link" data-go="home">Accueil</button></div>
 </section>
 
-<!-- MISSION PRÉSIDENT : ÉCRAN DE SITUATION -->
-<section id="sim-brief" class="screen" aria-labelledby="brief-title">
-  <div class="meta"><span id="brief-n"></span><span id="brief-theme" class="badge"></span></div>
-  <div class="bar"><div id="brief-bar"></div></div>
-  <div class="box scanlines" style="margin-top:20px">
-    <h2 id="brief-title" style="margin-top:0"></h2>
-    <p id="brief-contexte" style="line-height:1.6"></p>
-    <p id="brief-question" style="font-weight:700;margin-bottom:0"></p>
+<!-- MISSION PRÉSIDENT : JEU -->
+<section id="sim-play" class="screen" aria-label="Mission président">
+  <div class="cabinet">
+    <div class="marquee">★ MISSION ÉLYSÉE ★</div>
+    <div class="crt" id="crt">
+      <div class="hud"><span id="hud-n">SITUATION 01/20</span><span id="hud-score">SCORE 0</span></div>
+      <div id="brief" class="brief" title="Cliquer pour afficher tout le texte">
+        <div class="brief-top"><span class="live">FLASH INFO</span><span class="brief-theme" id="brief-theme"></span></div>
+        <h2 id="brief-title"></h2>
+        <p id="brief-text" aria-live="polite"></p>
+        <p id="brief-question" class="brief-q"></p>
+        <div class="ticker" aria-hidden="true"><span id="ticker-text"></span></div>
+      </div>
+      <canvas id="scene" width="320" height="180" class="pixel-canvas" role="img" aria-label="Le président réfléchit dans son bureau de l’Élysée" hidden></canvas>
+      <div id="flash" class="flash"></div>
+      <div id="pop" class="pop" aria-hidden="true"></div>
+    </div>
+    <div class="deck">
+      <div class="progress"><div id="sim-bar"></div></div>
+      <div id="brief-actions" class="center">
+        <button class="px-btn big" id="btn-brief">Prendre une décision</button>
+        <p class="skip-hint">Clique sur l’écran pour afficher tout le texte.</p>
+      </div>
+      <div id="decision" hidden>
+        <p class="bubble" id="play-question"></p>
+        <details class="recall" id="recall"><summary>Revoir la situation</summary><p id="recall-text"></p></details>
+        <div class="answers" id="sim-answers"></div>
+        <div class="center" style="margin-top:16px"><button class="px-btn big" id="btn-sim-validate" disabled>Valider</button></div>
+        <p class="keys">Astuce : touches 1 à 4 pour choisir, Entrée pour valider.</p>
+        <div id="sim-feedback" role="status"></div>
+        <div class="center" id="sim-next-wrap" style="margin-top:16px" hidden><button class="px-btn" id="btn-sim-next">Situation suivante</button></div>
+      </div>
+    </div>
   </div>
-  <div class="center"><button class="px-btn big" id="btn-brief">Entrer dans le bureau</button></div>
-  <div class="center" style="margin-top:20px"><button class="home-link" data-go="home">Accueil</button></div>
-</section>
-
-<!-- MISSION PRÉSIDENT : BUREAU DE L’ÉLYSÉE -->
-<section id="sim-play" class="screen" aria-live="polite">
-  <div class="meta"><span id="play-n"></span><span>Score : <strong id="sim-score">0</strong></span></div>
-  <div class="bar"><div id="play-bar"></div></div>
-  <div class="box scanlines" style="margin-top:16px;padding:14px">
-    <canvas id="scene" width="200" height="150" class="scene" aria-label="Bureau de l’Élysée, le président est assis derrière son bureau"></canvas>
-    <p class="bubble" id="play-question"></p>
-    <div class="answers" id="sim-answers" style="margin-top:16px"></div>
-    <div class="center" style="margin-top:18px"><button class="px-btn big" id="btn-sim-validate" disabled>Valider</button></div>
-    <div id="sim-feedback" role="status"></div>
-    <div class="center" id="sim-next-wrap" style="margin-top:16px" hidden><button class="px-btn" id="btn-sim-next">Situation suivante</button></div>
-  </div>
-  <div class="center" style="margin-top:14px"><button class="home-link" data-go="home">Accueil</button></div>
+  <div class="center sim-home"><button class="home-link" data-go="home">Accueil</button></div>
 </section>
 
 <!-- MISSION PRÉSIDENT : BILAN -->
 <section id="sim-end" class="screen" aria-labelledby="end-title">
-  <h2 id="end-title" class="center"><span class="grad">Bilan présidentiel</span></h2>
-  <div class="box">
-    <div class="score-big" id="end-score"></div>
-    <p class="center" id="end-titre" style="font-size:1.2rem;margin:0"></p>
+  <div class="cabinet">
+    <div class="marquee">★ FIN DE MANDAT ★</div>
+    <div class="crt">
+      <div class="hud"><span>BILAN</span><span id="end-hud"></span></div>
+      <canvas id="scene-end" width="320" height="180" class="pixel-canvas" role="img" aria-label="Le président à la fin de son mandat"></canvas>
+    </div>
+    <div class="deck">
+      <h2 class="arcade-title center" id="end-title">Votre bilan présidentiel</h2>
+      <div class="score-big" id="end-score"></div>
+      <p class="center" id="end-titre" style="font-size:1.2rem;font-weight:800;margin:0"></p>
+      <p class="center" id="end-resume" style="line-height:1.6;margin:10px auto 0;max-width:640px"></p>
+      <div class="tranches" id="end-tranches"></div>
+      <h3 class="arcade-sub">Bilan par thème</h3>
+      <div id="end-themes"></div>
+      <h3 class="arcade-sub">Points à améliorer pour devenir président et assurer la démocratie</h3>
+      <div id="end-conseils"></div>
+      <div class="final" id="end-message"></div>
+      <div class="row"><button class="px-btn" id="btn-sim-again">Recommencer la mission</button></div>
+    </div>
   </div>
-  <div class="box">
-    <h3 style="margin-top:0">Par thème</h3>
-    <div id="end-themes"></div>
-  </div>
-  <div class="box">
-    <h3 style="margin-top:0">Pour devenir un président qui protège la démocratie</h3>
-    <div id="end-conseils"></div>
-  </div>
-  <div class="box"><p id="end-message" style="line-height:1.6;margin:0"></p></div>
-  <div class="row">
-    <button class="px-btn" id="btn-sim-again">Recommencer la mission</button>
-    <button class="px-btn ghost" data-go="home">Accueil</button>
-  </div>
+  <div class="center sim-home"><button class="home-link" data-go="home">Accueil</button></div>
 </section>
 
 </main>
@@ -616,205 +703,525 @@ function showResults(){
 }
 
 /* ---------- Situations réelles : mission président ---------- */
-const sceneCanvas = $('#scene');
-const sg = sceneCanvas.getContext('2d');
-const sim = { idx: 0, score: 0, log: [], selected: -1, locked: false };
-const maxPts = s => Math.max(...s.choix.map(c => c.points));
-const TOTAL_POSSIBLE = SITUATIONS.reduce((a, s) => a + maxPts(s), 0);
-const CONSEILS_PRESIDENT = {
-  "Démocratie et fonctionnement des institutions": "Respectez le résultat des élections et les procédures. Acceptez le débat parlementaire et l’opposition : ne contournez jamais les institutions pour imposer une décision, et écoutez les citoyens avant de trancher.",
-  "Laïcité et liberté de conscience": "Distinguez la neutralité de l’État, qui s’impose aux institutions, de la liberté de conscience des citoyens. Refusez toute discrimination et tout favoritisme fondé sur la religion, et privilégiez la pédagogie à l’interdiction.",
-  "Liberté d’expression et liberté de la presse": "Protégez les journalistes et les critiques, même lorsqu’elles vous visent. Répondez par le débat, et ne recourez au droit que pour les propos réellement illégaux, avec des garanties pour les personnes.",
-  "Désinformation et réseaux sociaux": "Informez vite, de façon transparente et vérifiable. Expliquez les méthodes de manipulation plutôt que de censurer largement, et ne combattez jamais la désinformation par une autre désinformation."
-};
 
-/* Dessin de la scène en pixels (vue de face, style borne d’arcade) */
-function px(x, y, w, h, col){ sg.fillStyle = col; sg.fillRect(x, y, w, h); }
-function disc(cx, cy, rx, ry, col){
-  sg.fillStyle = col;
-  for (let y = -ry; y <= ry; y++) {
-    const w = Math.round(rx * Math.sqrt(1 - (y * y) / (ry * ry)));
-    sg.fillRect(cx - w, cy + y, 2 * w + 1, 1);
+/* Palette de la scène */
+const SP = {
+  wall: '#efe4c6', wallDot: '#e6d8b4', wainscot: '#e4d4ad', ceiling: '#f8f1dc',
+  gold: '#d4a838', goldDark: '#a67c1f', goldLight: '#f3d36b',
+  frame: '#f7f2e2', frameShade: '#d9cfb4',
+  woodDark: '#3b200d', wood: '#6b3d1c', woodLight: '#8a5428', shelfBack: '#2a170a',
+  curtain: '#1f3f8f', curtainDark: '#142c66', curtainLight: '#3a62c4',
+  grass: '#46a84f', grassLight: '#55b95d', tree: '#2e8a3a', treeDark: '#1d5a27', treeLight: '#5cc163', trunk: '#5b3a1e', path: '#dccca3',
+  blue: '#0055a4', blueD: '#003f7d', white: '#ffffff', whiteD: '#d9dde6', red: '#ef4135', redD: '#bf2e26',
+  skin: '#e8b48e', skinShade: '#cf9672', hair: '#4a2c17', hairLight: '#6e4426', brow: '#3a2210', eye: '#24160c', mouth: '#7a2e2e',
+  suit: '#1d2647', suitDark: '#121834', suitLight: '#2f3c70', shirt: '#f4f4f4', tie: '#1f5fbf', tieLight: '#4a86e0',
+  chair: '#8c1c24', chairDark: '#5e1118', chairLight: '#b3313a',
+  leather: '#245c3c', paper: '#f7f3e8', brass: '#c99a2e', carpet: '#7a1c22', carpetGold: '#c9962b'
+};
+const BOOKS = ['#7b1e2b', '#1f3f8f', '#2e6b3f', '#b8860b', '#5b2a86', '#a0522d', '#1d6f74', '#8c1c24', '#e9e2cf'];
+
+function painter(ctx){
+  return {
+    r(x, y, w, h, c){ ctx.fillStyle = c; ctx.fillRect(x, y, w, h); },
+    ell(cx, cy, rx, ry, c){
+      ctx.fillStyle = c;
+      for (let y = -ry; y <= ry; y++) {
+        const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - (y * y) / (ry * ry))));
+        ctx.fillRect(cx - w, cy + y, 2 * w + 1, 1);
+      }
+    }
+  };
+}
+function goldFrame(r, x, y, w, h){
+  r(x, y, w, 1, SP.gold); r(x, y, 1, h, SP.gold);
+  r(x, y + h - 1, w, 1, SP.goldDark); r(x + w - 1, y, 1, h, SP.goldDark);
+  r(x + 3, y + 3, w - 6, 1, SP.goldLight); r(x + 3, y + 3, 1, h - 6, SP.goldLight);
+  r(x + 3, y + h - 4, w - 6, 1, SP.goldDark); r(x + w - 4, y + 3, 1, h - 6, SP.goldDark);
+  [[x + 1, y + 1], [x + w - 3, y + 1], [x + 1, y + h - 3], [x + w - 3, y + h - 3]].forEach(([a, b]) => r(a, b, 2, 2, SP.goldLight));
+}
+
+function drawWindow(ctx, p, x, y, t, k){
+  const { r, ell } = p, w = 40, h = 84;
+  r(x - 4, y - 4, w + 8, h + 8, SP.frame);
+  r(x - 4, y - 4, w + 8, 1, SP.gold); r(x - 4, y + h + 3, w + 8, 1, SP.goldDark);
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  for (let yy = 0; yy < 46; yy++) r(x, y + yy, w, 1, yy < 12 ? '#6fb9ee' : yy < 26 ? '#8ccbf5' : '#b5e0fb');
+  const cl = ((Math.floor(t / 5) + k * 23) % (w + 24)) - 12;
+  r(x + cl, y + 9, 11, 3, '#ffffff'); r(x + cl + 2, y + 7, 6, 2, '#ffffff'); r(x + cl + 1, y + 12, 9, 1, '#dbeffd');
+  for (let i = 0; i < 6; i++) ell(x + 3 + i * 8, y + 41, 6, 5, i % 2 ? SP.treeDark : '#24692f');
+  for (let yy = 44; yy < h; yy++) r(x, y + yy, w, 1, Math.floor((yy - 44) / 4) % 2 ? SP.grass : SP.grassLight);
+  for (let yy = 0; yy < h - 44; yy++) { const hw = 2 + Math.floor(yy * 0.28); r(x + 20 - hw, y + 44 + yy, hw * 2, 1, SP.path); }
+  const tx = x + (k ? 31 : 9), sway = Math.round(Math.sin(t / 7 + k * 2));
+  r(tx - 1, y + 38, 3, 10, SP.trunk);
+  ell(tx + sway, y + 30, 8, 10, SP.tree); ell(tx - 2 + sway, y + 26, 4, 4, SP.treeLight);
+  ell(tx + 3 + sway, y + 34, 3, 2, SP.treeDark);
+  [[4, '#e74c3c'], [10, '#f1c40f'], [27, '#e74c3c'], [33, '#ffffff']].forEach(([dx, c]) => r(x + dx, y + h - 7, 3, 2, c));
+  ctx.restore();
+  r(x + 19, y, 2, h, SP.frame); r(x, y + 28, w, 2, SP.frame); r(x, y + 56, w, 2, SP.frame);
+  r(x + 19, y, 1, h, SP.frameShade);
+  ctx.globalAlpha = 0.35;
+  for (let i = 0; i < 8; i++) { r(x + 4 + i, y + 18 - i, 1, 1, '#ffffff'); r(x + 25 + i, y + 50 - i, 1, 1, '#ffffff'); }
+  ctx.globalAlpha = 1;
+  r(x - 6, y + h + 3, w + 12, 3, SP.frameShade);
+}
+
+function drawCurtain(r, cx){
+  for (let yy = 14; yy < 104; yy++) {
+    const d = Math.abs(yy - 66), pinch = d < 12 ? Math.round((12 - d) / 4) : 0;
+    for (let xx = pinch; xx < 9 - pinch; xx++) {
+      r(cx + xx, yy, 1, 1, [SP.curtainDark, SP.curtain, SP.curtainLight, SP.curtain][(xx + (yy > 66 ? 1 : 0)) % 4]);
+    }
+  }
+  r(cx, 65, 9, 2, SP.gold); r(cx + 3, 67, 2, 3, SP.goldDark);
+}
+function drawValance(r, x){
+  r(x - 15, 11, 70, 5, SP.curtainDark); r(x - 15, 11, 70, 1, SP.curtainLight);
+  for (let xx = x - 15; xx < x + 55; xx += 2) r(xx, 16, 1, 2, SP.gold);
+}
+
+function drawShelf(p, x, seed){
+  const { r, ell } = p;
+  r(x - 1, 12, 42, 3, SP.gold); r(x, 15, 40, 90, SP.woodDark); r(x + 2, 17, 36, 86, SP.shelfBack);
+  [17, 38, 59, 80].forEach((ly, li) => {
+    const floor = ly + 20;
+    r(x + 2, floor, 36, 2, SP.wood); r(x + 2, floor, 36, 1, SP.woodLight);
+    let bx = x + 3, n = 0;
+    const stop = (seed === 1 && li === 1) || (seed === 0 && li === 2) ? x + 25 : x + 37;
+    while (bx < stop) {
+      const hgt = 12 + ((seed * 7 + li * 13 + n * 5) % 6), wid = 2 + ((seed + n + li) % 2);
+      if (bx + wid > stop) break;
+      const col = BOOKS[(seed * 3 + li * 5 + n * 7) % BOOKS.length];
+      r(bx, floor - hgt, wid, hgt, col);
+      r(bx, floor - hgt + 2, wid, 1, SP.goldLight);
+      r(bx, floor - 4, wid, 1, SP.goldDark);
+      bx += wid + (n % 6 === 5 ? 2 : 0); n++;
+    }
+    if (seed === 1 && li === 1) {
+      ell(x + 31, floor - 9, 5, 5, '#2e86de');
+      r(x + 29, floor - 12, 3, 2, '#3fa34d'); r(x + 32, floor - 8, 3, 3, '#3fa34d'); r(x + 28, floor - 7, 2, 2, '#3fa34d');
+      r(x + 30, floor - 3, 3, 3, SP.gold); r(x + 27, floor - 1, 9, 1, SP.goldDark);
+    }
+    if (seed === 0 && li === 2) {
+      ell(x + 31, floor - 13, 2, 3, '#f2efe6');
+      r(x + 28, floor - 10, 7, 4, '#eae6dc'); r(x + 29, floor - 6, 5, 6, '#cfc8b6');
+    }
+  });
+}
+
+function drawFlag(r, poleX, side, t){
+  r(poleX, 24, 2, 92, SP.goldDark); r(poleX, 24, 1, 92, SP.gold);
+  r(poleX - 1, 22, 4, 2, SP.gold); r(poleX, 18, 2, 4, SP.goldLight); r(poleX, 17, 1, 1, SP.goldLight);
+  const cols = [[SP.blue, SP.blueD], [SP.white, SP.whiteD], [SP.red, SP.redD]];
+  for (let yy = 0; yy < 48; yy++) {
+    const ox = Math.round(Math.sin(yy / 5 + t / 6) * (yy / 30));
+    const width = yy < 44 ? 15 : 15 - (yy - 43) * 4;
+    for (let d = 0; d < width; d++) {
+      const [c, cd] = cols[Math.min(2, Math.floor(d / 5))];
+      const fold = (d + Math.floor(yy / 6)) % 5 === 4;
+      const x = side < 0 ? poleX - 1 - d - ox : poleX + 2 + d + ox;
+      r(x, 26 + yy, 1, 1, fold ? cd : c);
+    }
   }
 }
-const LIVRES = ['#c0392b', '#2e86de', '#f1c40f', '#27ae60', '#8e44ad', '#ecf0f1', '#e67e22'];
-function drawScene(humeur){
-  sg.imageSmoothingEnabled = false;
-  // mur et motif
-  px(0, 0, 200, 150, '#16215a');
-  for (let y = 0; y < 100; y += 8) px(0, y, 200, 1, '#1c2c70');
-  // fenêtres avec jardin
-  [[30, 14], [138, 14]].forEach(([x, y]) => {
-    px(x - 3, y - 3, 38, 54, '#d8c39a');
-    px(x, y, 32, 48, '#8fd3ff');
-    px(x, y, 32, 8, '#bfe9ff');
-    px(x, y + 30, 32, 18, '#2f9a3e');
-    px(x, y + 36, 32, 12, '#1f7a31');
-    disc(x + 8, y + 26, 5, 5, '#2b7d36');
-    disc(x + 24, y + 24, 6, 6, '#23692d');
-    px(x + 7, y + 30, 2, 6, '#5b3a1e');
-    px(x + 23, y + 30, 2, 6, '#5b3a1e');
-    px(x + 15, y, 2, 48, '#d8c39a');
-    px(x, y + 22, 32, 2, '#d8c39a');
-  });
-  // drapeaux français de chaque côté
-  [4, 190].forEach(x => {
-    px(x, 18, 1, 100, '#c9b48a');
-    px(x + 1, 18, 3, 22, '#0055a4');
-    px(x + 4, 18, 3, 22, '#ffffff');
-    px(x + 7, 18, 3, 22, '#ef4135');
-  });
-  // bibliothèque avec livres
-  px(72, 12, 56, 60, '#5a3418');
-  px(75, 15, 50, 54, '#2e1a0c');
-  [27, 43, 59].forEach(y => px(75, y, 50, 2, '#7a4a22'));
-  [15, 31, 47].forEach(y => {
-    for (let x = 77; x < 122; x += 4) px(x, y, 3, 11, LIVRES[(x + y) % LIVRES.length]);
-  });
-  // lueur de la lampe
-  sg.globalAlpha = 0.15; disc(165, 90, 20, 12, '#ffe27a'); sg.globalAlpha = 1;
-  // président (assis derrière le bureau)
-  px(80, 88, 40, 30, '#1c2340');
-  px(96, 86, 8, 6, '#d9a07a');
-  px(97, 88, 6, 12, '#f4f4f4');
-  px(99, 90, 2, 10, '#2e86de');
-  px(98, 88, 4, 2, '#2e86de');
-  px(90, 88, 6, 12, '#262e52');
-  px(104, 88, 6, 12, '#262e52');
-  px(88, 93, 2, 2, '#0055a4'); px(88, 95, 2, 1, '#ffffff'); px(88, 96, 2, 1, '#ef4135');
-  disc(100, 72, 10, 12, '#4a2c17');
-  disc(100, 74, 8, 10, '#e6b08a');
-  px(91, 72, 2, 4, '#e6b08a'); px(107, 72, 2, 4, '#e6b08a');
-  px(94, 68, 4, 1, '#3b2414'); px(102, 68, 4, 1, '#3b2414');
-  px(95, 71, 2, 2, '#111'); px(103, 71, 2, 2, '#111');
-  px(100, 73, 2, 3, '#c98f66');
-  const bouche = '#7a2e2e';
-  if (humeur === 'bien') { px(96, 78, 1, 1, bouche); px(97, 79, 6, 1, bouche); px(103, 78, 1, 1, bouche); }
-  else if (humeur === 'moyen') { px(96, 79, 8, 1, bouche); }
-  else if (humeur === 'mal') { px(96, 80, 1, 1, bouche); px(97, 79, 6, 1, bouche); px(103, 80, 1, 1, bouche); px(108, 66, 2, 4, '#7cc4ff'); }
-  // bureau
-  px(0, 98, 200, 52, '#6b3f1d');
-  px(0, 98, 200, 3, '#8a5a2b');
-  px(8, 112, 84, 1, '#4f2e14'); px(108, 112, 84, 1, '#4f2e14'); px(8, 130, 84, 1, '#4f2e14');
-  px(56, 101, 88, 9, '#1f5f3a');              // sous-main
-  px(112, 103, 22, 6, '#f4f4f4');             // dossiers
-  px(36, 99, 8, 5, '#1b1b1b');                // pot à crayons
-  px(37, 92, 1, 7, '#f1c40f'); px(40, 91, 1, 8, '#e74c3c');
-  px(64, 94, 9, 7, '#ffffff'); px(64, 94, 9, 1, '#5b3a1e'); px(73, 96, 2, 3, '#ffffff'); // tasse
-  px(160, 94, 12, 3, '#c9b48a'); px(165, 80, 2, 14, '#c9b48a');   // lampe
-  px(157, 74, 16, 6, '#f1c40f'); px(160, 80, 10, 2, '#d4a017');
-  px(120, 96, 1, 6, '#222'); px(123, 95, 1, 7, '#2e86de');         // stylos
-  // mains posées sur le bureau
-  px(82, 96, 9, 6, '#d9a07a'); px(109, 96, 9, 6, '#d9a07a');
-  px(84, 100, 6, 1, '#b97f5c'); px(111, 100, 6, 1, '#b97f5c');
+
+function drawPresident(p, expr, t){
+  const { r, ell } = p;
+  const blink = (t % 46) >= 44;
+  /* corps */
+  for (let y = 86; y < 115; y++) {
+    const hw = y < 93 ? 16 + (y - 86) * 1.6 : 27;
+    r(Math.round(160 - hw), y, Math.round(hw * 2), 1, SP.suit);
+  }
+  r(134, 96, 1, 19, SP.suitDark); r(185, 96, 1, 19, SP.suitDark);
+  for (let y = 86; y < 106; y++) {
+    const hw = Math.max(0, 6 - Math.floor((y - 86) / 3));
+    if (hw) r(160 - hw, y, hw * 2, 1, SP.shirt);
+    r(160 - hw - 2, y, 2, 1, SP.suitLight); r(160 + hw, y, 2, 1, SP.suitLight);
+  }
+  r(158, 86, 4, 3, '#174a96');
+  r(159, 89, 2, 7, SP.tie); r(158, 96, 4, 8, SP.tie); r(159, 104, 2, 1, SP.tie);
+  for (let y = 90; y < 104; y += 3) r(y < 96 ? 159 : 158 + ((y / 3) % 2), y, 1, 1, SP.tieLight);
+  r(147, 92, 1, 2, SP.blue); r(148, 92, 1, 2, SP.white); r(149, 92, 1, 2, SP.red);
+  r(171, 96, 5, 2, SP.shirt);
+  r(160, 108, 1, 1, '#0d1226'); r(160, 112, 1, 1, '#0d1226');
+  /* bras */
+  for (let y = 94; y < 114; y++) r(131 + Math.floor((y - 94) / 3), y, 9, 1, SP.suit);
+  if (expr === 'bien') {
+    for (let y = 80; y < 98; y++) r(181 + Math.floor((98 - y) / 3), y, 8, 1, SP.suit);
+    r(187, 78, 8, 2, SP.shirt);
+    r(187, 71, 8, 7, SP.skin); r(188, 73, 1, 1, SP.skinShade); r(188, 75, 1, 1, SP.skinShade);
+    r(190, 64, 3, 7, SP.skin); r(192, 64, 1, 6, SP.skinShade);
+  } else {
+    for (let y = 94; y < 114; y++) r(180 - Math.floor((y - 94) / 3), y, 9, 1, SP.suit);
+  }
+  /* cou et col */
+  r(155, 80, 10, 7, SP.skinShade); r(156, 80, 8, 5, SP.skin);
+  r(152, 85, 6, 3, SP.shirt); r(162, 85, 6, 3, SP.shirt);
+  /* tête */
+  ell(149, 73, 2, 3, SP.skin); ell(171, 73, 2, 3, SP.skin);
+  r(149, 73, 1, 2, SP.skinShade); r(171, 73, 1, 2, SP.skinShade);
+  ell(160, 67, 12, 10, SP.hair);
+  ell(160, 74, 10, 11, SP.skin);
+  r(152, 83, 16, 1, SP.skinShade);
+  ell(160, 61, 11, 4, SP.hair);
+  r(149, 60, 23, 5, SP.hair);
+  r(150, 65, 9, 1, SP.hair); r(150, 66, 4, 1, SP.hair);
+  r(149, 66, 2, 6, SP.hair); r(170, 66, 2, 6, SP.hair);
+  r(156, 58, 1, 5, SP.hairLight); r(159, 59, 8, 1, SP.hairLight); r(151, 62, 4, 1, SP.hairLight);
+  /* visage */
+  r(160, 73, 1, 4, SP.skinShade); r(159, 77, 3, 1, SP.skinShade);
+  const look = expr === 'think' ? -1 : 0, lookX = expr === 'think' ? 1 : 0;
+  if (blink) { r(154, 73, 3, 1, SP.eye); r(164, 73, 3, 1, SP.eye); }
+  else {
+    r(154 + lookX, 72 + look, 2, 2, SP.eye); r(165 + lookX, 72 + look, 2, 2, SP.eye);
+    r(154 + lookX, 72 + look, 1, 1, '#6b4a32'); r(165 + lookX, 72 + look, 1, 1, '#6b4a32');
+  }
+  if (expr === 'bien') {
+    r(153, 68, 4, 1, SP.brow); r(164, 68, 4, 1, SP.brow);
+    r(157, 80, 7, 2, SP.mouth); r(158, 80, 5, 1, '#ffffff'); r(156, 79, 1, 1, SP.mouth); r(164, 79, 1, 1, SP.mouth);
+    r(152, 77, 2, 1, '#e8917a'); r(167, 77, 2, 1, '#e8917a');
+  } else if (expr === 'moyen') {
+    r(153, 69, 4, 1, SP.brow); r(164, 68, 4, 1, SP.brow);
+    r(157, 80, 5, 1, SP.mouth); r(162, 79, 1, 1, SP.mouth);
+  } else if (expr === 'mal') {
+    r(153, 70, 2, 1, SP.brow); r(155, 69, 2, 1, SP.brow); r(164, 69, 2, 1, SP.brow); r(166, 70, 2, 1, SP.brow);
+    r(156, 81, 1, 1, SP.mouth); r(157, 80, 6, 1, SP.mouth); r(163, 81, 1, 1, SP.mouth);
+    const dy = (t % 14) >> 1;
+    r(172, 62 + dy, 2, 3, '#7cc4ff'); r(172, 62 + dy, 1, 1, '#ffffff');
+  } else if (expr === 'think') {
+    r(153, 69, 4, 1, SP.brow); r(164, 68, 4, 1, SP.brow);
+    r(159, 80, 2, 1, SP.mouth);
+    const by = Math.round(Math.sin(t / 4) * 1.5);
+    ell(184, 46 + by, 8, 7, '#ffffff'); r(176, 55 + by, 3, 2, '#ffffff'); r(174, 58 + by, 2, 2, '#ffffff');
+    const q = ['.###.', '#...#', '....#', '...#.', '..#..', '.....', '..#..'];
+    q.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch === '#') r(182 + xx, 43 + yy + by, 1, 1, '#1f2a5c'); }));
+  } else {
+    r(153, 69, 4, 1, SP.brow); r(164, 69, 4, 1, SP.brow);
+    r(157, 80, 6, 1, SP.mouth);
+  }
 }
 
-function startSimulation(){
-  sim.idx = 0; sim.score = 0; sim.log = [];
-  show('sim-intro');
+function drawDesk(p, expr, t, ctx){
+  const { r, ell } = p;
+  /* plateau */
+  r(16, 112, 288, 3, SP.woodLight);
+  r(16, 115, 288, 6, SP.wood);
+  r(24, 115, 272, 5, SP.leather); r(24, 115, 272, 1, SP.goldDark); r(24, 119, 272, 1, SP.goldDark);
+  r(12, 121, 296, 3, SP.gold); r(12, 121, 296, 1, SP.goldLight); r(12, 124, 296, 1, SP.goldDark);
+  /* façade */
+  r(16, 125, 288, 40, SP.wood);
+  [[28, 129, 80, 22], [120, 129, 80, 22], [212, 129, 80, 22]].forEach(([x, y, w, h]) => {
+    r(x, y, w, h, SP.woodDark); r(x + 1, y + 1, w - 2, h - 2, SP.wood); r(x + 1, y + 1, w - 2, 1, SP.woodLight);
+    r(x + w / 2 - 4, y + h / 2 - 2, 8, 4, SP.gold); r(x + w / 2 - 1, y + h / 2 - 1, 2, 2, SP.woodDark);
+    r(x + 2, y + 2, 3, 3, SP.goldDark); r(x + w - 5, y + 2, 3, 3, SP.goldDark);
+  });
+  ell(160, 157, 9, 4, SP.gold); ell(160, 157, 6, 2, SP.goldLight); r(158, 156, 4, 2, SP.goldDark);
+  r(16, 163, 288, 2, SP.gold);
+  /* tapis et pieds */
+  r(0, 165, 320, 15, SP.carpet);
+  for (let x = 0; x < 320; x += 14) { r(x + 5, 171, 5, 1, SP.carpetGold); r(x + 7, 169, 1, 5, SP.carpetGold); }
+  r(0, 165, 320, 1, '#5e141a');
+  [16, 296].forEach(x => { r(x, 165, 8, 9, SP.wood); r(x + 1, 174, 6, 3, SP.wood); r(x + 1, 177, 7, 3, SP.gold); r(x + 1, 165, 1, 9, SP.woodLight); });
+  /* lampe bouillotte */
+  ctx.globalAlpha = 0.16; ell(58, 112, 22, 9, '#ffe9a0'); ctx.globalAlpha = 1;
+  ell(58, 116, 7, 2, SP.brass); r(57, 100, 3, 16, SP.brass); r(58, 100, 1, 16, SP.goldLight);
+  for (let y = 88; y < 100; y++) { const hw = 7 + Math.floor((y - 88) / 2); r(58 - hw, y, hw * 2 + 3, 1, '#1f5f3a'); }
+  r(51, 88, 17, 1, SP.goldLight); r(45, 99, 29, 1, SP.gold);
+  /* pile de livres */
+  r(74, 111, 24, 4, '#7b1e2b'); r(74, 112, 24, 1, '#efe6d0');
+  r(76, 107, 21, 4, '#1f3f8f'); r(76, 108, 21, 1, '#efe6d0');
+  r(77, 103, 18, 4, '#2e6b3f'); r(77, 104, 18, 1, '#efe6d0'); r(84, 103, 4, 1, SP.goldLight);
+  /* pot à crayons */
+  r(105, 97, 1, 9, '#f1c40f'); r(105, 96, 1, 1, '#f8e7a1');
+  r(107, 99, 1, 7, '#e74c3c'); r(109, 95, 1, 11, '#2e86de'); r(110, 100, 1, 6, '#111111');
+  r(104, 105, 8, 11, '#2b2b2b'); r(104, 105, 8, 1, '#4a4a4a'); r(105, 108, 6, 1, SP.gold);
+  /* document */
+  r(145, 115, 30, 5, SP.paper); r(148, 116, 22, 1, '#c9c2b0'); r(148, 118, 16, 1, '#c9c2b0');
+  /* mains */
+  r(136, 111, 10, 2, SP.shirt); r(136, 113, 10, 5, SP.skin);
+  r(138, 117, 1, 1, SP.skinShade); r(141, 117, 1, 1, SP.skinShade); r(144, 117, 1, 1, SP.skinShade);
+  if (expr !== 'bien') {
+    r(174, 111, 10, 2, SP.shirt); r(174, 113, 10, 5, SP.skin);
+    r(176, 117, 1, 1, SP.skinShade); r(179, 117, 1, 1, SP.skinShade); r(182, 117, 1, 1, SP.skinShade);
+  }
+  /* stylo plume */
+  r(190, 117, 12, 1, '#111111'); r(202, 117, 2, 1, SP.gold); r(193, 117, 2, 1, SP.gold);
+  /* dossiers */
+  r(212, 110, 28, 6, '#efe1b8'); r(212, 113, 28, 1, '#d8c79a');
+  r(213, 108, 26, 2, '#c0392b'); r(214, 106, 24, 2, '#2e6bd6'); r(232, 105, 5, 1, '#2e6bd6');
+  /* tasse et vapeur */
+  r(244, 116, 15, 2, '#e9e9ef');
+  r(246, 107, 10, 9, '#ffffff'); r(246, 107, 10, 1, SP.gold); r(247, 108, 8, 1, '#5b3a1e'); r(254, 108, 2, 8, '#e1e1ea');
+  r(256, 109, 2, 1, '#ffffff'); r(257, 110, 1, 3, '#ffffff'); r(256, 113, 2, 1, '#ffffff');
+  ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 3; i++) {
+    const age = (t + i * 6) % 18;
+    r(249 + i * 2 + Math.round(Math.sin((t + i * 7) / 3)), 104 - age, 1, 2, '#ffffff');
+  }
+  ctx.globalAlpha = 1;
+  /* téléphone */
+  r(266, 110, 20, 6, '#262626'); r(266, 110, 20, 1, '#3a3a3a');
+  r(268, 106, 16, 3, '#151515'); r(266, 105, 4, 4, '#151515'); r(282, 105, 4, 4, '#151515');
+  for (let i = 0; i < 4; i++) r(270 + i * 3, 112, 2, 1, '#8a8a8a');
 }
+
+function drawElysee(ctx, expr, t){
+  const p = painter(ctx), { r, ell } = p;
+  ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1;
+  r(0, 0, 320, 130, SP.wall);
+  for (let y = 12; y < 104; y += 6) for (let x = (y / 6) % 2 ? 3 : 0; x < 320; x += 6) r(x, y, 1, 1, SP.wallDot);
+  r(0, 0, 320, 6, SP.ceiling); r(0, 6, 320, 2, SP.gold); r(0, 8, 320, 1, SP.goldDark);
+  for (let x = 2; x < 320; x += 8) r(x, 3, 4, 2, SP.goldLight);
+  goldFrame(r, 112, 14, 96, 90);
+  r(0, 104, 320, 2, SP.gold); r(0, 106, 320, 24, SP.wainscot);
+  for (let x = 6; x < 320; x += 44) goldFrame(r, x, 109, 36, 14);
+  /* lustre */
+  r(159, 9, 2, 4, SP.goldDark);
+  r(147, 13, 26, 2, SP.gold); r(151, 15, 18, 2, SP.goldDark); r(156, 17, 8, 3, SP.gold); r(158, 20, 4, 2, SP.goldDark);
+  [148, 154, 165, 171].forEach((cx, i) => {
+    r(cx, 10, 2, 3, '#fffaf0');
+    r(cx, 8, 2, 2, (Math.floor(t / 3) + i) % 2 ? '#ffd34d' : '#ffb020');
+  });
+  for (let cx = 150; cx <= 170; cx += 4) r(cx, 17, 1, 2, '#dff3ff');
+  ctx.globalAlpha = 0.12; ell(160, 14, 26, 10, '#fff4c2'); ctx.globalAlpha = 1;
+  /* bibliothèques */
+  drawShelf(p, 4, 0); drawShelf(p, 276, 1);
+  /* fenêtres et rideaux */
+  [[60, 0], [220, 1]].forEach(([wx, k]) => {
+    drawWindow(ctx, p, wx, 20, t, k);
+    drawCurtain(r, wx - 14); drawCurtain(r, wx + 45);
+    drawValance(r, wx);
+  });
+  /* drapeaux */
+  drawFlag(r, 131, -1, t); drawFlag(r, 188, 1, t);
+  /* fauteuil */
+  ell(160, 60, 22, 10, SP.gold); r(138, 60, 44, 56, SP.gold);
+  ell(160, 61, 20, 9, SP.chair); r(140, 61, 40, 55, SP.chair);
+  for (let yy = 56; yy < 112; yy += 8) for (let xx = 144 + ((yy / 8) % 2 ? 4 : 0); xx < 178; xx += 8) r(xx, yy, 1, 1, SP.chairDark);
+  r(142, 60, 2, 44, SP.chairLight); r(157, 49, 6, 2, SP.goldLight);
+  /* président */
+  drawPresident(p, expr, t);
+  /* bureau */
+  drawDesk(p, expr, t, ctx);
+}
+
+/* ---------- Données et état ---------- */
+const reduceMotionSim = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sim = { idx: 0, score: 0, log: [], selected: -1, locked: false, phase: 'intro', expr: 'neutre', endExpr: 'neutre', typing: null, typingDone: null };
+const maxPts = s => Math.max(...s.choix.map(c => c.points));
+const TOTAL_POSSIBLE = SITUATIONS.reduce((a, s) => a + maxPts(s), 0);
+const pad2 = n => String(n).padStart(2, '0');
+const ptsLabel = n => `${n > 0 ? '+' : ''}${n} point${Math.abs(n) > 1 ? 's' : ''}`;
+
+const TRANCHES = [
+  { min: 85, label: '85 à 100 points', titre: 'Président protecteur de la démocratie',
+    texte: 'Vous avez gouverné en respectant les institutions, les libertés et le pluralisme. Continuez à privilégier le dialogue, la transparence et le respect du droit.' },
+  { min: 65, label: '65 à 84 points', titre: 'Président attentif aux libertés, mais perfectible',
+    texte: 'Vos décisions protègent globalement les libertés, mais certaines restent incomplètes. Cherchez la solution qui respecte à la fois la loi, le débat et les droits de chacun.' },
+  { min: 40, label: '40 à 64 points', titre: 'Président confronté à des choix difficiles',
+    texte: 'Plusieurs décisions ont fragilisé la confiance ou les libertés. Avant de trancher, demandez-vous qui votre décision protège, et quels droits elle limite.' },
+  { min: -Infinity, label: 'Moins de 40 points', titre: 'Votre manière de gouverner fragilise les principes démocratiques',
+    texte: 'Vos choix ont souvent restreint les libertés ou contourné les institutions. Un président démocrate accepte la critique, respecte la presse et l’opposition, et applique la loi sans arbitraire.' }
+];
+const CONSEILS_PRESIDENT = {
+  "Démocratie et fonctionnement des institutions": "Respectez le résultat des élections et les procédures de recours. Acceptez le débat parlementaire et l’opposition : ne contournez jamais les institutions pour imposer une décision, et écoutez les citoyens avant de trancher.",
+  "Laïcité et liberté de conscience": "Distinguez la neutralité de l’État, qui s’impose aux institutions, de la liberté de conscience des citoyens. Refusez toute discrimination et tout favoritisme lié à la religion, appliquez la loi avec précision et privilégiez la pédagogie à l’interdiction.",
+  "Liberté d’expression et liberté de la presse": "Protégez les journalistes et la satire, même lorsqu’elles vous visent. Répondez par le débat et la transparence, et ne recourez à la justice que pour les propos réellement illégaux, avec des garanties pour chacun.",
+  "Désinformation et réseaux sociaux": "Informez vite, avec des faits vérifiables et des sources indépendantes. Expliquez les méthodes de manipulation plutôt que de censurer largement, et ne répondez jamais à la désinformation par une autre désinformation."
+};
+
+/* ---------- Animation des scènes ---------- */
+const simCanvases = { 'sim-intro': $('#scene-intro'), 'sim-play': $('#scene'), 'sim-end': $('#scene-end') };
+let simFrame = 0;
+function simTick(){
+  const active = document.querySelector('.screen.active');
+  const c = active && simCanvases[active.id];
+  if (c && !c.hidden) {
+    const expr = active.id === 'sim-play' ? sim.expr : active.id === 'sim-end' ? sim.endExpr : 'neutre';
+    drawElysee(c.getContext('2d'), expr, reduceMotionSim ? 0 : simFrame);
+  }
+  simFrame++;
+}
+setInterval(simTick, reduceMotionSim ? 500 : 110);
+
+/* ---------- Déroulement ---------- */
+function updateHud(){
+  $('#hud-n').textContent = `SITUATION ${pad2(sim.idx + 1)}/${SITUATIONS.length}`;
+  $('#hud-score').textContent = `SCORE ${sim.score}`;
+  $('#sim-bar').style.width = (sim.idx / SITUATIONS.length * 100) + '%';
+}
+function typeText(el, text, done){
+  clearInterval(sim.typing);
+  const finish = () => { clearInterval(sim.typing); sim.typing = null; sim.typingDone = null; el.textContent = text; el.classList.remove('caret'); if (done) done(); };
+  if (reduceMotionSim) return finish();
+  let i = 0;
+  el.textContent = ''; el.classList.add('caret');
+  sim.typingDone = finish;
+  sim.typing = setInterval(() => {
+    i += 3;
+    el.textContent = text.slice(0, i);
+    if (i >= text.length) finish();
+  }, 18);
+}
+function finishTyping(){ if (sim.typingDone) sim.typingDone(); }
+
+function startSimulation(){ sim.phase = 'intro'; show('sim-intro'); }
+function resetSimulation(){ sim.idx = 0; sim.score = 0; sim.log = []; showBrief(); }
+
 function showBrief(){
   const s = SITUATIONS[sim.idx];
-  $('#brief-n').textContent = `Situation ${sim.idx + 1} / ${SITUATIONS.length}`;
-  $('#brief-theme').textContent = THEMES_SITUATIONS[s.theme] || s.theme;
-  $('#brief-bar').style.width = (sim.idx / SITUATIONS.length * 100) + '%';
-  $('#brief-title').textContent = s.titre;
-  $('#brief-contexte').textContent = s.contexte;
-  $('#brief-question').textContent = s.question;
-  show('sim-brief');
+  const theme = THEMES_SITUATIONS[s.theme] || s.theme;
+  sim.phase = 'brief'; sim.expr = 'neutre';
+  updateHud();
+  $('#scene').hidden = true; $('#brief').hidden = false;
+  $('#brief-actions').hidden = false; $('#decision').hidden = true;
+  $('#brief-theme').textContent = theme.toUpperCase();
+  $('#brief-title').textContent = `Situation ${s.id} — ${s.titre}`;
+  $('#brief-question').textContent = '';
+  $('#ticker-text').textContent = `ÉLYSÉE INFO • SITUATION ${pad2(sim.idx + 1)}/${SITUATIONS.length} • ${theme.toUpperCase()} • ${s.titre.toUpperCase()} • VOTRE DÉCISION EST ATTENDUE •`;
+  show('sim-play');
+  typeText($('#brief-text'), s.contexte, () => { $('#brief-question').textContent = s.question; });
 }
-function showPlay(){
+$('#brief').addEventListener('click', finishTyping);
+
+function showDecision(){
+  finishTyping();
   const s = SITUATIONS[sim.idx];
-  sim.selected = -1; sim.locked = false;
-  $('#play-n').textContent = `Situation ${sim.idx + 1} / ${SITUATIONS.length}`;
-  $('#play-bar').style.width = (sim.idx / SITUATIONS.length * 100) + '%';
-  $('#sim-score').textContent = `${sim.score} / ${TOTAL_POSSIBLE}`;
+  sim.phase = 'decision'; sim.selected = -1; sim.locked = false; sim.expr = 'think';
+  $('#brief').hidden = true; $('#scene').hidden = false;
+  $('#brief-actions').hidden = true; $('#decision').hidden = false;
   $('#play-question').textContent = s.question;
+  $('#recall-text').textContent = s.contexte;
+  $('#recall').open = false;
   $('#sim-answers').innerHTML = s.choix.map((c, i) =>
     `<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span>${esc(c.texte)}</button>`).join('');
-  $('#btn-sim-validate').disabled = true;
-  $('#btn-sim-validate').hidden = false;
+  $('#btn-sim-validate').disabled = true; $('#btn-sim-validate').hidden = false;
   const fb = $('#sim-feedback'); fb.className = ''; fb.innerHTML = '';
   $('#sim-next-wrap').hidden = true;
-  drawScene('neutre');
-  show('sim-play');
+  simTick();
 }
 
-$('#btn-sim-start').onclick = () => { sim.idx = 0; sim.score = 0; sim.log = []; showBrief(); };
-$('#btn-brief').onclick = () => showPlay();
-$('#sim-answers').addEventListener('click', e => {
-  const b = e.target.closest('.answer');
-  if (!b || sim.locked) return;
-  sim.selected = Number(b.dataset.i);
-  $$('#sim-answers .answer').forEach(x => x.classList.toggle('selected', x === b));
+function selectSim(i){
+  if (sim.locked) return;
+  sim.selected = i;
+  $$('#sim-answers .answer').forEach((x, k) => x.classList.toggle('selected', k === i));
   $('#btn-sim-validate').disabled = false;
-});
-$('#btn-sim-validate').onclick = () => { if (sim.selected >= 0) validateSim(sim.selected); };
+}
 
 function validateSim(i){
   if (sim.locked) return;
   sim.locked = true;
-  const s = SITUATIONS[sim.idx];
-  const ch = s.choix[i];
-  const meilleur = maxPts(s);
+  const s = SITUATIONS[sim.idx], ch = s.choix[i], best = maxPts(s);
   sim.score += ch.points;
-  sim.log.push({ idx: sim.idx, points: ch.points, max: meilleur });
-  $('#sim-score').textContent = `${sim.score} / ${TOTAL_POSSIBLE}`;
-  const cls = ch.points >= 5 ? 'pos' : ch.points > 0 ? 'mid' : 'neg';
-  drawScene(ch.points >= 5 ? 'bien' : ch.points > 0 ? 'moyen' : 'mal');
+  sim.log.push({ idx: sim.idx, choix: i, points: ch.points, max: best });
+  updateHud();
+  const cls = ch.points >= best ? 'pos' : ch.points > 0 ? 'mid' : 'neg';
+  sim.expr = cls === 'pos' ? 'bien' : cls === 'mid' ? 'moyen' : 'mal';
+  simTick();
+
   $$('#sim-answers .answer').forEach((b, k) => {
     b.disabled = true;
     const p = s.choix[k].points;
-    if (p === meilleur) b.classList.add('good');
-    else if (k === i && p < 0) b.classList.add('bad');
-    else if (k === i && p > 0) b.classList.add('mid');
+    b.insertAdjacentHTML('beforeend', `<span class="tag">${p > 0 ? '+' : ''}${p}</span>`);
+    if (p === best) b.classList.add('good');
+    else if (k === i) b.classList.add(p < 0 ? 'bad' : 'mid');
+    else b.classList.add('dim');
   });
   $('#btn-sim-validate').hidden = true;
-  const meilleurTexte = s.choix.find(c => c.points === meilleur);
+
+  const pop = $('#pop');
+  pop.textContent = `${ch.points > 0 ? '+' : ''}${ch.points}`;
+  pop.style.color = cls === 'pos' ? '#4ade80' : cls === 'mid' ? '#fbbf24' : '#f87171';
+  pop.classList.remove('go'); void pop.offsetWidth; pop.classList.add('go');
+  const fl = $('#flash'); fl.className = 'flash'; void fl.offsetWidth; fl.className = 'flash ' + cls;
+  const crt = $('#crt');
+  crt.classList.remove('shake');
+  if (cls === 'neg') { void crt.offsetWidth; crt.classList.add('shake'); }
+  if (crt.getBoundingClientRect().bottom < 60) crt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const autres = s.choix.map((c, k) => ({ c, k })).filter(o => o.c.points === best && o.k !== i);
+  let html = `<p class="pts ${cls}">${ptsLabel(ch.points)}</p>
+    <div><strong>Votre décision (${'ABCD'[i]}) :</strong> ${esc(ch.correction)}</div>`;
+  if (ch.points < best) {
+    html += autres.map(o => `<div style="margin-top:10px"><strong>Décision la plus adaptée (${'ABCD'[o.k]}) :</strong> ${esc(o.c.correction)}</div>`).join('');
+  } else if (autres.length) {
+    html += `<div style="margin-top:10px"><strong>Autre décision aussi adaptée (${autres.map(o => 'ABCD'[o.k]).join(', ')}) :</strong> ${esc(autres[0].c.correction)}</div>`;
+  }
   const fb = $('#sim-feedback');
-  fb.className = 'show ' + cls;
-  fb.innerHTML = `
-    <p class="pts ${cls}">${ch.points > 0 ? '+' : ''}${ch.points} point${Math.abs(ch.points) > 1 ? 's' : ''}</p>
-    <div><strong>Votre décision :</strong> ${esc(ch.correction)}</div>
-    ${ch.points < meilleur ? `<div style="margin-top:10px"><strong>Décision la plus adaptée :</strong> ${esc(meilleurTexte.correction)}</div>` : ''}`;
+  fb.className = 'show ' + cls; fb.innerHTML = html;
   $('#btn-sim-next').textContent = sim.idx === SITUATIONS.length - 1 ? 'Voir le bilan' : 'Situation suivante';
   $('#sim-next-wrap').hidden = false;
 }
 
+$('#btn-sim-start').onclick = resetSimulation;
+$('#btn-sim-again').onclick = resetSimulation;
+$('#btn-brief').onclick = showDecision;
+$('#sim-answers').addEventListener('click', e => {
+  const b = e.target.closest('.answer');
+  if (b) selectSim(Number(b.dataset.i));
+});
+$('#btn-sim-validate').onclick = () => { if (sim.selected >= 0) validateSim(sim.selected); };
 $('#btn-sim-next').onclick = () => {
   if (sim.idx === SITUATIONS.length - 1) return showSimEnd();
   sim.idx++;
   showBrief();
 };
-$('#btn-sim-again').onclick = () => { sim.idx = 0; sim.score = 0; sim.log = []; showBrief(); };
+document.addEventListener('keydown', e => {
+  if (!$('#sim-play').classList.contains('active')) return;
+  if (e.target.closest('input,textarea,summary')) return;
+  if (e.key === 'Enter' && e.target.tagName === 'BUTTON') return;
+  if (sim.phase === 'brief' && e.key === 'Enter') {
+    e.preventDefault();
+    if (sim.typingDone) finishTyping(); else showDecision();
+    return;
+  }
+  if (sim.phase !== 'decision') return;
+  const k = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }[e.key.toLowerCase()];
+  if (k !== undefined) selectSim(k);
+  else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (!sim.locked && sim.selected >= 0) validateSim(sim.selected);
+    else if (sim.locked) $('#btn-sim-next').click();
+  }
+});
 
-function bilanPresident(score){
-  if (score >= 85) return "Président protecteur de la démocratie";
-  if (score >= 65) return "Président attentif aux libertés, mais perfectible";
-  if (score >= 40) return "Président confronté à des choix difficiles";
-  return "Votre manière de gouverner fragilise les principes démocratiques";
-}
+/* ---------- Bilan de fin de mandat ---------- */
 function showSimEnd(){
+  sim.phase = 'end';
   const score = sim.score;
-  $('#end-score').textContent = `${score} / ${TOTAL_POSSIBLE} points`;
-  $('#end-titre').textContent = bilanPresident(score);
-  const stats = Object.keys(THEMES_SITUATIONS).map(t => {
-    const rows = sim.log.filter(r => SITUATIONS[r.idx].theme === t);
+  const tr = TRANCHES.find(t => score >= t.min);
+  sim.endExpr = score >= 85 ? 'bien' : score >= 65 ? 'moyen' : score >= 40 ? 'neutre' : 'mal';
+  $('#end-hud').textContent = `SCORE ${score}`;
+  $('#end-score').textContent = `${score} / ${TOTAL_POSSIBLE}`;
+  $('#end-titre').textContent = tr.titre;
+  $('#end-resume').textContent = `${tr.texte} Vous avez obtenu ${score} points sur ${TOTAL_POSSIBLE} possibles.`;
+  $('#end-tranches').innerHTML = TRANCHES.map(t =>
+    `<div class="tranche ${t === tr ? 'on' : ''}"><span>${esc(t.label)}</span><span>${esc(t.titre)}</span></div>`).join('');
+
+  const stats = Object.keys(THEMES_SITUATIONS).map(theme => {
+    const rows = sim.log.filter(r => SITUATIONS[r.idx].theme === theme);
     const got = rows.reduce((a, r) => a + r.points, 0);
     const possible = rows.reduce((a, r) => a + r.max, 0);
-    return { t, got, possible, pct: possible ? got / possible : 0 };
+    return { theme, rows, got, possible, ratio: possible ? got / possible : 1 };
   });
   $('#end-themes').innerHTML = stats.map(s => `
-    <div class="theme"><div class="row" style="justify-content:space-between;margin:0">
-      <strong>${esc(THEMES_SITUATIONS[s.t])}</strong><span>${s.got} / ${s.possible} points</span>
-    </div></div>`).join('');
-  const faibles = stats.slice().sort((a, b) => a.pct - b.pct).slice(0, 2).filter(s => s.pct < 1);
-  const pourcent = Math.round(score / TOTAL_POSSIBLE * 100);
-  $('#end-conseils').innerHTML =
-    `<p style="line-height:1.6">Votre score est de <strong>${score}</strong> points sur ${TOTAL_POSSIBLE} possibles, soit ${pourcent} %.</p>` +
-    (faibles.length
-      ? faibles.map(s => `<p style="line-height:1.6"><strong>${esc(THEMES_SITUATIONS[s.t])} :</strong> ${esc(CONSEILS_PRESIDENT[s.t])}</p>`).join('')
-      : `<p style="line-height:1.6">Toutes vos décisions étaient les plus adaptées à chaque situation.</p>`);
+    <div class="theme">
+      <div class="row" style="justify-content:space-between;margin:0"><strong>${esc(THEMES_SITUATIONS[s.theme])}</strong><span>${s.got} / ${s.possible} points</span></div>
+      <div class="tbar"><div style="width:${Math.max(0, Math.round(s.ratio * 100))}%"></div></div>
+    </div>`).join('');
+
+  const aAmeliorer = stats.filter(s => s.got < s.possible).sort((a, b) => a.ratio - b.ratio);
+  $('#end-conseils').innerHTML = aAmeliorer.length
+    ? aAmeliorer.map(s => {
+        const pertes = s.rows.filter(r => r.points < r.max).map(r => {
+          const sit = SITUATIONS[r.idx], ch = sit.choix[r.choix];
+          return `<li><strong>Situation ${sit.id} — ${esc(sit.titre)}</strong> (${ptsLabel(r.points)}) : ${esc(ch.correction)}</li>`;
+        }).join('');
+        return `<div class="theme"><strong>${esc(THEMES_SITUATIONS[s.theme])}</strong>
+          <p style="margin:8px 0 0;line-height:1.55">${esc(CONSEILS_PRESIDENT[s.theme])}</p>
+          <ul class="lost">${pertes}</ul></div>`;
+      }).join('')
+    : `<p style="line-height:1.6">Toutes vos décisions étaient les plus adaptées. Vous avez protégé les institutions, les libertés et le pluralisme à chaque crise.</p>`;
   $('#end-message').textContent = MESSAGE_FINAL;
   show('sim-end');
 }

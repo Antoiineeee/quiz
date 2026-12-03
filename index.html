@@ -441,7 +441,8 @@ textarea.out{font:.85rem/1.4 "Courier New",monospace;min-height:220px;white-spac
 <script src="questions.js"></script>
 <script>
 const STORAGE_KEY = 'quiz-democratie-questions-v2';
-const ADMIN_PASSWORD = 'admin2026'; // Protection simple côté navigateur : à changer avant diffusion.
+// Empreinte SHA-256 du mot de passe administrateur (le mot de passe lui-même n’apparaît pas dans le code).
+const ADMIN_PASSWORD_HASH = 'a64dc3391a5b8ca2542a399136f2226c3da494a1da57b1c7863bf538a9f6c2ad';
 const TIME_PER_QUESTION = 20;
 
 /* ---------- Utilitaires ---------- */
@@ -1231,8 +1232,14 @@ let editingId = null;
 let adminOk = false;
 
 $('#btn-to-admin').onclick = () => { show('admin'); };
-$('#btn-login').onclick = () => {
-  if ($('#admin-pass').value === ADMIN_PASSWORD) {
+async function sha256(txt){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+$('#btn-login').onclick = async () => {
+  let ok = false;
+  try { ok = (await sha256($('#admin-pass').value)) === ADMIN_PASSWORD_HASH; } catch (e) {}
+  if (ok) {
     adminOk = true;
     $('#admin-login').classList.add('hidden');
     $('#admin-panel').classList.remove('hidden');

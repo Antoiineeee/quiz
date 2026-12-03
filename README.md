@@ -15,12 +15,12 @@ Ouvrir `index.html` dans un navigateur, ou publier le dépôt avec GitHub Pages
 ## Questions
 
 Les questions sont stockées dans le navigateur (`localStorage`) et modifiables via
-l’espace administrateur (mot de passe défini dans `index.html`, constante `ADMIN_PASSWORD`).
+l’espace administrateur (mot de passe vérifié par son empreinte SHA-256, constante `ADMIN_PASSWORD_HASH` dans `index.html`).
 L’export JSON ou CSV se fait depuis cet espace ; il faut ensuite reporter le contenu
 dans le code (tableau `DEFAULT_QUESTIONS`) pour qu’il soit visible par tous.
 
 ## Points à faire avant diffusion
 
-- Changer le mot de passe administrateur.
+- Mot de passe administrateur : changé (seule son empreinte figure dans le code).
 - Vérifier les questions et les sources.
 - Tester sur ordinateur, tablette et smartphone.

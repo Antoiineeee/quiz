@@ -5,7 +5,21 @@ Thèmes : démocratie, liberté d’expression, laïcité, citoyenneté, désinf
 
 ## Contenu
 
-- `index.html` : le site complet (HTML, CSS et JavaScript, sans dépendance).
+- `index.html` : la structure des pages (accueil, thèmes, quiz, résultats, mission président, administration).
+- `css/style.css` : tout le style (borne d’arcade, couleurs par thème, rue de Paris).
+- `js/app.js` : le quiz (thèmes, questions, scores, résultats) et l’espace administrateur.
+- `js/sim.js` : la mission président (bureau de l’Élysée, 20 situations, bilan).
+- `js/paris.js` : la rue parisienne animée en fond d’accueil.
+- `js/fx.js` : police pixel, icônes, anecdotes historiques, feu d’artifice et easter eggs.
+- `questions.js` : les 40 questions du quiz.
+- `situations.js` : les 20 situations de la mission président.
+
+## Easter eggs
+
+- Cliquer dans la rue de l’accueil sur le café, la mairie, la colonne Morris ou la tour Eiffel.
+- Taper une grande date de la République au clavier (1789, 1848, 1905, 1944…).
+- Cliquer sur la cocarde pendant le quiz.
+- Faire un sans-faute, ou ouvrir le site un 14 juillet.
 
 ## Utilisation
 

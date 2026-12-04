@@ -23,10 +23,11 @@
     <h1 class="home-title" id="title"><span class="grad">Information et opinions</span><br>dans notre démocratie aujourd’hui</h1>
     <p class="home-sub">Teste tes connaissances. Développe ton esprit critique. Fais vivre la démocratie.</p>
     <div class="home-btns">
-      <button class="px-btn big" id="btn-start">Commencer le quiz<small>40 questions · 4 thèmes</small></button>
+      <button class="px-btn big" id="btn-start">Le quiz<small>40 questions · 4 thèmes</small></button>
       <button class="px-btn big alt" id="btn-mission">Mission président<small>20 situations réelles</small></button>
+      <button class="px-btn big alt2" id="btn-cours">Le cours<small>L’histoire de la démocratie</small></button>
     </div>
-    <p class="home-hint">Indice : la rue cache quelques secrets d’histoire. Clique sur le café, la mairie, la colonne ou la tour… ou tape une grande date de la République.</p>
+    <p class="home-hint">Indice : la rue cache des secrets d’histoire. Clique dessus… ou tape une grande date de la République.</p>
   </div>
   <button class="home-link admin-link" id="btn-to-admin">Admin</button>
 </section>
@@ -88,6 +89,38 @@
         <button class="px-btn" id="btn-restart">Recommencer</button>
         <button class="px-btn ghost" id="btn-other-cat">Choisir un autre thème</button>
       </div>
+    </div>
+  </div>
+  <div class="center sim-home"><button class="home-link" data-go="home">Accueil</button></div>
+</section>
+
+<!-- COURS -->
+<section id="cours" class="screen" aria-labelledby="cours-title">
+  <div class="cabinet">
+    <div class="marquee">★ COURS : LA DÉMOCRATIE, TOUTE UNE HISTOIRE ★</div>
+    <div class="crt cours-crt">
+      <div class="hud"><span id="cours-hud">CHAPITRE 1/6</span><span id="cours-score">SECRETS 0 · DÉFIS 0</span></div>
+      <div class="time-screen" aria-live="polite">
+        <div class="time-label">▶ VOYAGE DANS LE TEMPS</div>
+        <div class="time-big" id="time-big"></div>
+        <div class="time-small" id="time-small"></div>
+      </div>
+      <div class="timeline" aria-hidden="true">
+        <div class="tl-track"></div><div class="tl-marker" id="tl-marker"></div>
+        <div class="tl-labels"><span>?</span><span>-508</span><span>1789</span><span>1848</span><span>1893</span><span>Auj.</span></div>
+      </div>
+    </div>
+    <div class="deck">
+      <nav class="chap-tabs" id="chap-tabs" aria-label="Chapitres du cours"></nav>
+      <h2 class="arcade-title" id="cours-title"></h2>
+      <p class="accroche" id="cours-accroche"></p>
+      <div class="cours-grid" id="cours-grid">
+        <div class="cours-main" id="cours-main"></div>
+        <aside class="objets" id="cours-objets" aria-label="Objets à découvrir"></aside>
+      </div>
+      <div class="defi" id="cours-defi"></div>
+      <div id="cours-fin"></div>
+      <div class="chap-nav"><button class="px-btn ghost" id="chap-prev">◀ Précédent</button><button class="px-btn" id="chap-next">Chapitre suivant ▶</button></div>
     </div>
   </div>
   <div class="center sim-home"><button class="home-link" data-go="home">Accueil</button></div>
@@ -260,6 +293,15 @@
 </main>
 
 <div id="toast" class="toast" role="status" hidden><div class="toast-title"></div><p></p><button class="toast-x" aria-label="Fermer">×</button></div>
+<div id="anec" class="anec" hidden>
+  <div class="anec-card" role="dialog" aria-modal="true" aria-labelledby="anec-title">
+    <canvas id="anec-ico" width="12" height="12" aria-hidden="true"></canvas>
+    <div class="anec-date" id="anec-date"></div>
+    <h3 id="anec-title"></h3>
+    <p id="anec-text"></p>
+    <button class="px-btn" id="anec-ok">Compris !</button>
+  </div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script src="questions.js"></script>
@@ -268,6 +310,8 @@
 <script src="js/app.js"></script>
 <script src="js/paris.js"></script>
 <script src="js/sim.js"></script>
+<script src="cours-contenu.js"></script>
+<script src="js/cours.js"></script>
 <script>FX.bastilleDay();</script>
 </body>
 </html>

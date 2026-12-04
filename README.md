@@ -10,9 +10,11 @@ Thèmes : démocratie, liberté d’expression, laïcité, citoyenneté, désinf
 - `js/app.js` : le quiz (thèmes, questions, scores, résultats) et l’espace administrateur.
 - `js/sim.js` : la mission président (bureau de l’Élysée, 20 situations, bilan).
 - `js/paris.js` : la rue parisienne animée en fond d’accueil.
+- `js/cours.js` : le cours interactif (voyage dans le temps, objets à découvrir, défis).
 - `js/fx.js` : police pixel, icônes, anecdotes historiques, feu d’artifice et easter eggs.
 - `questions.js` : les 40 questions du quiz.
 - `situations.js` : les 20 situations de la mission président.
+- `cours-contenu.js` : le texte du cours (6 chapitres, anecdotes, défis, frise).
 
 ## Easter eggs
 

@@ -53,6 +53,12 @@ const FX = (() => {
     phone: ['..oooooooo..', '..oppppppo..', '..opppyppo..', '..oppyyypo..', '..oppykypo..', '..opyykyyo..', '..opyyyyyo..', '..opyykyyo..', '..oppppppo..', '..oooooooo..', '..oooowooo..', '..oooooooo..'],
     loupe: ['..ooooo.....', '.ogggggo....', 'ogggggvgo...', 'oggggvggo...', 'ogvgvgggo...', 'oggvggggo...', '.ogggggo....', '..ooooohh...', '.......hh...', '........hh..', '.........hh.', '..........hh'],
     tele: ['..o.....o...', '...o...o....', '....o.o.....', 'oooooooooooo', 'oppppppppoyo', 'opwppppppoko', 'oppppppppoyo', 'oppppppppoko', 'oppppppppooo', 'oooooooooooo', '.oo......oo.', '............'],
+    temple: ['............', '.....oo.....', '...oossoo...', '.oossssssoo.', 'oooooooooooo', 'ss.ss..ss.ss', 'ss.ss..ss.ss', 'ss.ss..ss.ss', 'ss.ss..ss.ss', 'ssssssssssss', 'oooooooooooo', '............'],
+    parchemin: ['.aaaaaaaaaa.', 'aeeeeeeeeeea', '.eeeeeeeeee.', '.elllllllle.', '.eeeeeeeeee.', '.elllllleee.', '.eeeeeeeeee.', '.elllllllle.', '.eeeeeeerre.', '.eeeeeeerre.', 'aeeeeeeeeeea', '.aaaaaaaaaa.'],
+    tables: ['..ss....ss..', '.ssss..ssss.', 'ssssssssssss', 'sllllsslllls', 'ssssssssssss', 'sllllsslllls', 'ssssssssssss', 'sllllsslllls', 'ssssssssssss', 'sllllsslllls', 'ssssssssssss', 'yyyyyyyyyyyy'],
+    oeillet: ['...r.r.r....', '..rrrrrrr...', '.rrdrrrdrr..', '..rrrrrrr...', '...rrdrr....', '.....v......', '...v.v......', '....vv......', '.....v..v...', '.....vvv....', '.....v......', '.....v......'],
+    globe: ['...oooooo...', '..obbvvbbo..', '.obvvvbbbbo.', 'obbvvbbbvvbo', 'obbbvbbvvvbo', 'obbbbbbvvbbo', 'obvvbbbbbbbo', 'obvvvbbbbvbo', '.obvvbbbvvo.', '..obbbbbbo..', '...oooooo...', '....yyyy....'],
+    file: ['............', '.hh..ee..hh.', '.hh..ee..hh.', '.bb..rr..vv.', 'bbbbrrrrvvvv', '.bb..rr..vv.', '.bb..rr..vv.', '.k.k.kk.k.k.', '.k.k.k.kk.k.', '............', 'oooooooooooo', '............'],
     cocarde: ['....rrrr....', '..rrrrrrrr..', '.rrwwwwwwrr.', '.rwwwwwwwwr.', 'rrwwbbbbwwrr', 'rwwbbbbbbwwr', 'rwwbbbbbbwwr', 'rrwwbbbbwwrr', '.rwwwwwwwwr.', '.rrwwwwwwrr.', '..rrrrrrrr..', '....rrrr....']
   };
   PAL.f = '#5b3a1e';
